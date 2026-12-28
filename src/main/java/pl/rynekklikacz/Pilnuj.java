@@ -11,8 +11,7 @@ public final class Pilnuj {
    private static long powrot;
    private static int etap; // 0 nic, 1 do przodu, 2 do tyłu
    private static int ticki;
-   private static double x0, z0, lx, lz;
-   private static boolean wracaj;
+   private static double x0, z0;
 
    public static void wyjdz(MinecraftClient mc) {
       if (mc.player != null && mc.currentScreen instanceof HandledScreen) {
@@ -21,31 +20,25 @@ public final class Pilnuj {
       }
    }
 
-   /** Stop klikacza: czyści tylko powroty z okien. Anty-AFK działa dalej. */
    public static void stop() {
+      MinecraftClient mc = MinecraftClient.getInstance();
+      if (etap != 0) {
+         mc.options.forwardKey.setPressed(false);
+         mc.options.backKey.setPressed(false);
+      }
+      etap = 0;
       powrot = 0;
+      ostatniRuch = 0;
       obceOd = 0;
    }
 
-   private static void pusc(MinecraftClient mc) {
-      mc.options.forwardKey.setPressed(false);
-      mc.options.backKey.setPressed(false);
-   }
-
    public static void tick(MinecraftClient mc) {
-      if (mc.player == null || mc.getNetworkHandler() == null) {
-         if (etap != 0) pusc(mc);
-         etap = 0;
-         ostatniRuch = 0;
+      if (!Klikacz.dziala() || mc.player == null || mc.getNetworkHandler() == null) {
+         if (etap != 0 || ostatniRuch != 0) stop();
          return;
       }
       long teraz = System.currentTimeMillis();
-      // gdy sam się ruszasz, licznik zaczyna się od nowa
-      if (ostatniRuch == 0 || etap == 0 && Math.hypot(mc.player.getX() - lx, mc.player.getZ() - lz) > 0.05) {
-         ostatniRuch = teraz;
-         lx = mc.player.getX();
-         lz = mc.player.getZ();
-      }
+      if (ostatniRuch == 0) ostatniRuch = teraz;
 
       if (etap != 0) {
          ticki++;
@@ -63,9 +56,7 @@ public final class Pilnuj {
                mc.options.backKey.setPressed(false);
                etap = 0;
                ostatniRuch = teraz;
-               lx = mc.player.getX();
-               lz = mc.player.getZ();
-               powrot = wracaj ? teraz + 600L : 0;
+               powrot = teraz + 600L;
             }
          }
          return;
@@ -74,10 +65,7 @@ public final class Pilnuj {
       if (Snajper.zajety() || Wystawiacz.wTrakcie()) return;
 
       if (Reguly.antyAfk() && teraz - ostatniRuch >= CO_ILE) {
-         // zamknij dowolne okno (też menu pauzy po zminimalizowaniu gry), bo inaczej postać stoi
-         wracaj = Klikacz.dziala();
          if (mc.currentScreen instanceof HandledScreen) mc.player.closeHandledScreen();
-         else if (mc.currentScreen != null) mc.setScreen(null);
          if (mc.currentScreen == null) {
             x0 = mc.player.getX();
             z0 = mc.player.getZ();
@@ -86,8 +74,6 @@ public final class Pilnuj {
          }
          return;
       }
-
-      if (!Klikacz.dziala()) return;
 
       boolean obce = mc.currentScreen instanceof HandledScreen && !Klikacz.rynek(mc.currentScreen)
          && mc.player.currentScreenHandler.syncId != 0 && !Sortowanie.naprawia(mc);
