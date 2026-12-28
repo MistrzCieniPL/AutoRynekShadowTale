@@ -248,7 +248,7 @@ public class BazaScreen extends Screen {
       this.przejscie = this.lerp(this.przejscie, 1.0F, 12.0F);
       this.odswiez();
       this.uklad();
-      this.szukaj.visible = this.e > 0.5F;
+      this.szukaj.visible = zakladka != 3 && this.e > 0.5F;
       this.zakres.visible = zakladka == 0 && this.wykres != null && this.e > 0.5F;
       this.profitPole.visible = this.e > 0.5F;
       if (!this.profitPole.isFocused() && !this.profitPole.getText().equals(String.valueOf(Ustawienia.profit()))) {
@@ -604,7 +604,7 @@ public class BazaScreen extends Screen {
 
                String btw = chce && hb ? "✕ Usuń" : bt;
                this.text(c, btw, bx + (bw - tr.getWidth(btw)) / 2, ry + 8, chce ? -16379124 : (hb ? -13643391 : -7629657));
-               this.hots.add(new BazaScreen.Hot(bx, Math.max(top, ry + 4), bw, Math.min(16, Math.max(0, this.bb - ry - 4)), () -> Snajper.przelacz(gx.klucz)));
+               this.hots.add(new BazaScreen.Hot(bx, Math.max(top, ry + 4), bw, Math.min(16, Math.max(0, this.bb - ry - 4)), () -> Snajper.przelacz(g.klucz)));
                String prog = an.jestLow() ? "kupuj ≤ " + cenaD(an.progLow) : "brak ceny";
                String rynek = an.rynkowa > 0.0 ? "rynek " + cenaD(an.rynkowa) : "";
                int pw1 = Math.max(tr.getWidth(prog), tr.getWidth(rynek));
@@ -841,19 +841,19 @@ public class BazaScreen extends Screen {
       this.text(c, "×", cx + (16 - tr.getWidth("×")) / 2 + 1, cy + 4, ch ? -1090725 : -7629657);
       this.hots.add(new BazaScreen.Hot(cx, cy, 16, 16, this::close));
       boolean on = Klikacz.dziala();
-      String st = on ? "Klikacz: włączony" : "Klikacz: wyłączony";
+      String st = "Klikacz";
       int stw = tr.getWidth(st) + 22;
       int stx = cx - 6 - stw;
       Draw.box(c, stx, cy, stw, 16, this.a(on ? Draw.mix(-15986924, -13643391, 0.12F) : -15986924), this.a(on ? -14910899 : -14275269));
       float puls = (float)(Math.sin(teraz / 200.0) * 0.5 + 0.5);
       this.text(c, "●", stx + 6, cy + 4, on ? Draw.mix(-14910899, -13643391, puls) : -10919566);
       this.text(c, st, stx + 16, cy + 4, on ? -1512205 : -7629657);
-      String[] zak = new String[]{"Przedmioty", "Snajper " + Snajper.cele().size(), "Zakupy " + Zakupy.wszystkie().size()};
-      int[] zx = new int[3];
-      int[] zw = new int[3];
+      String[] zak = new String[]{"Przedmioty", "Snajper " + Snajper.cele().size(), "Zakupy " + Zakupy.wszystkie().size(), "Opcje"};
+      int[] zx = new int[4];
+      int[] zw = new int[4];
       int kx = stx - 8;
 
-      for (int ix = 2; ix >= 0; ix--) {
+      for (int ix = 3; ix >= 0; ix--) {
          zw[ix] = tr.getWidth(zak[ix]) + 14;
          kx -= zw[ix];
          zx[ix] = kx;
@@ -869,7 +869,7 @@ public class BazaScreen extends Screen {
       this.zakladkaW = this.lerp(this.zakladkaW, zw[zakladka], 18.0F);
       Draw.box(c, this.x + Math.round(this.zakladkaX), cy, Math.round(this.zakladkaW), 16, this.a(Draw.mix(-15986924, -865972, 0.25F)), this.a(-865972));
 
-      for (int ix = 0; ix < 3; ix++) {
+      for (int ix = 0; ix < 4; ix++) {
          boolean hz = in(mx, my, zx[ix], cy, zw[ix], 16) && zakladka != ix;
          if (hz) {
             Draw.rect(c, zx[ix], cy, zw[ix], 16, this.a(-12892839));
@@ -889,9 +889,13 @@ public class BazaScreen extends Screen {
       }
 
       this.text(c, Draw.trim(tr, pod, zx[0] - this.x - 40), this.x + 34, this.y + 21, -7629657);
-      this.pasekSzukania(c, mx, my);
-      this.chipy(c, mx, my);
-      if (zakladka == 1) {
+      if (zakladka != 3) {
+         this.pasekSzukania(c, mx, my);
+         this.chipy(c, mx, my);
+      }
+      if (zakladka == 3) {
+         this.opcjePanel(c, mx, my);
+      } else if (zakladka == 1) {
          this.snajperPanel(c, mx, my);
       } else if (zakladka == 2) {
          this.zakupyPanel(c, mx, my);
@@ -910,6 +914,107 @@ public class BazaScreen extends Screen {
       }
 
       this.stopka(c, mx, my);
+   }
+
+   private String pole = "";
+   private float opcjeScroll;
+   private int opcjeMax;
+
+   private void przelacznik(DrawContext c, int mx, int my, int tx, int tyy, int w, String napis, boolean wl, Runnable akcja) {
+      boolean h = in(mx, my, tx, tyy, w, 16);
+      Draw.box(c, tx, tyy, w, 16, this.a(wl ? Draw.mix(-15986924, -13643391, h ? 0.3F : 0.18F) : (h ? -15196630 : -15986924)), this.a(wl ? -13643391 : -14275269));
+      this.text(c, napis, tx + (w - this.textRenderer.getWidth(napis)) / 2, tyy + 4, wl ? -1512205 : -7629657);
+      this.hots.add(new BazaScreen.Hot(tx, tyy, w, 16, akcja));
+   }
+
+   private void poleLiczby(DrawContext c, int tx, int tyy, int w, String klucz, long wartosc, String puste, boolean klikalne) {
+      boolean f = this.pole.equals(klucz);
+      Draw.box(c, tx, tyy, w, 16, this.a(-16250354), this.a(f ? -865972 : -14275269));
+      String s = wartosc > 0 ? Long.toString(wartosc) : (f ? "" : puste);
+      this.text(c, s + (f ? "_" : ""), tx + 5, tyy + 4, wartosc > 0 ? -1512205 : -10919566);
+      if (klikalne) {
+         this.hots.add(new BazaScreen.Hot(tx, tyy, w, 16, () -> this.pole = klucz));
+      }
+   }
+
+   private void kafelek(DrawContext c, int tx, int w, String tytul, String wartosc, int kolor) {
+      Draw.box(c, tx, this.ty, w, 30, this.a(-15986924), this.a(-14275269));
+      c.fill(tx + 1, this.ty + 1, tx + 3, this.ty + 29, this.a(kolor));
+      this.text(c, tytul, tx + 9, this.ty + 5, -7629657);
+      this.text(c, wartosc, tx + 9, this.ty + 17, kolor);
+   }
+
+   private void opcjePanel(DrawContext c, int mx, int my) {
+      int ox = this.x + 8;
+      int ow = this.pw - 16;
+      int kw = (ow - 12) / 3;
+      double saldo = pl.rynekklikacz.Saldo.stan();
+      long wydane = Zakupy.wszystkie().stream().mapToLong(z -> z.cena).sum();
+      double zarobione = pl.rynekklikacz.Sprzedaze.wszystkie().stream().mapToDouble(s -> s.kwota).sum();
+      this.kafelek(c, ox, kw, "Stan konta", saldo < 0 ? "?" : "$" + Math.round(saldo), -865972);
+      this.kafelek(c, ox + kw + 6, kw, "Kupiono: " + Zakupy.wszystkie().size(), "$" + wydane, -1090725);
+      this.kafelek(c, ox + (kw + 6) * 2, kw, "Sprzedano: " + pl.rynekklikacz.Sprzedaze.wszystkie().size(), "$" + Math.round(zarobione), -13643391);
+      int py2 = this.ty + 36;
+      this.przelacznik(c, mx, my, ox, py2, kw, "Anty-AFK", pl.rynekklikacz.Reguly.antyAfk(),
+         () -> pl.rynekklikacz.Reguly.antyAfk(!pl.rynekklikacz.Reguly.antyAfk()));
+      this.przelacznik(c, mx, my, ox + kw + 6, py2, kw, "Auto-wystawianie", Ustawienia.autoWystaw(), () -> Ustawienia.autoWystaw(!Ustawienia.autoWystaw()));
+      this.przelacznik(c, mx, my, ox + (kw + 6) * 2, py2, kw, "Powrót na rynek", Ustawienia.autoPowrot(), () -> Ustawienia.autoPowrot(!Ustawienia.autoPowrot()));
+      py2 += 20;
+      int wyst = pl.rynekklikacz.Limit.wystawione();
+      this.przelacznik(c, mx, my, ox, py2, kw, "Ranga: " + (pl.rynekklikacz.Limit.wybrana() == 0 ? "auto (" + pl.rynekklikacz.Limit.nazwaRangi() + ")" : pl.rynekklikacz.Limit.nazwaRangi()),
+         false, () -> pl.rynekklikacz.Limit.nastepnaRanga());
+      this.przelacznik(c, mx, my, ox + kw + 6, py2, kw, "Wystawione: " + wyst + "/" + pl.rynekklikacz.Limit.max(), pl.rynekklikacz.Limit.pelny(), () -> {});
+      this.przelacznik(c, mx, my, ox + (kw + 6) * 2, py2, kw, "Zwolnij miejsce (−1)", false, () -> pl.rynekklikacz.Limit.zwolnij());
+      int cenaX = ox + ow - 188;
+      this.text(c, "Cel snajpera", ox + 4, py2 + 24, -7629657);
+      this.text(c, "Maks. cena/szt.", cenaX, py2 + 24, -7629657);
+      this.text(c, "Ilość", cenaX + 86, py2 + 24, -7629657);
+      int top = py2 + 36;
+      int y = top - Math.round(this.opcjeScroll);
+      c.enableScissor(ox, top, ox + ow, this.bb);
+      for (String g : Snajper.cele()) {
+         if (y + 22 > top && y < this.bb) {
+            boolean widac = y >= top && y + 19 <= this.bb;
+            pl.rynekklikacz.Reguly.Regula r = pl.rynekklikacz.Reguly.get(g);
+            String[] cz = g.split("#");
+            Draw.box(c, ox, y, ow, 22, this.a(in(mx, my, ox, y, ow, 22) ? -15196630 : -15986924), this.a(-14275269));
+            c.drawItem(new net.minecraft.item.ItemStack(net.minecraft.registry.Registries.ITEM.get(net.minecraft.util.Identifier.of(cz[0]))), ox + 4, y + 3);
+            String nazwa = cz.length > 1 ? cz[1] + (cz.length > 2 ? " · " + cz[2].replace("|", ", ") : "") : g;
+            this.text(c, Draw.trim(this.textRenderer, nazwa, cenaX - ox - 32), ox + 25, y + 7, -1512205);
+            this.poleLiczby(c, cenaX, y + 3, 80, "c" + g, r.cena, "auto %", widac);
+            int max = pl.rynekklikacz.Reguly.maxStack(g);
+            if (max > 1) {
+               this.poleLiczby(c, cenaX + 86, y + 3, 28, "i" + g, r.ilosc, "-", widac);
+               if (widac) {
+                  this.przelacznik(c, mx, my, cenaX + 120, y + 3, 62, r.iWiecej ? "i więcej" : "tylko", !r.iWiecej, () -> {
+                     r.iWiecej = !r.iWiecej;
+                     pl.rynekklikacz.Reguly.zapisz();
+                  });
+               }
+            }
+         }
+         y += 25;
+      }
+      if (Snajper.cele().isEmpty()) {
+         this.text(c, "Brak celów. Dodaj je w zakładce Przedmioty.", ox + 4, top + 6, -10919566);
+      }
+      c.disableScissor();
+      this.opcjeMax = Math.max(0, Snajper.cele().size() * 25 - (this.bb - top));
+      this.opcjeScroll = Math.min(this.opcjeScroll, this.opcjeMax);
+   }
+
+   private void wpisz(int cyfra) {
+      String g = this.pole.substring(1);
+      pl.rynekklikacz.Reguly.Regula r = pl.rynekklikacz.Reguly.get(g);
+      boolean cena = this.pole.charAt(0) == 'c';
+      long v = cena ? r.cena : r.ilosc;
+      v = cyfra < 0 ? v / 10 : Math.min(999999999999L, v * 10 + cyfra);
+      if (cena) {
+         r.cena = v;
+      } else {
+         r.ilosc = (int)Math.min(pl.rynekklikacz.Reguly.maxStack(g), v);
+      }
+      pl.rynekklikacz.Reguly.zapisz();
    }
 
    private void pasekSzukania(DrawContext c, int mx, int my) {
@@ -1599,6 +1704,7 @@ public class BazaScreen extends Screen {
    }
 
    public boolean mouseClicked(double mx, double my, int button) {
+      this.pole = "";
       if (this.zamykanie >= 0L) {
          return true;
       } else if (button == 1 && zakladka == 0 && this.wykres != null) {
@@ -1681,6 +1787,10 @@ public class BazaScreen extends Screen {
    }
 
    public boolean mouseScrolled(double mx, double my, double horizontal, double vertical) {
+      if (zakladka == 3 && in(mx, my, this.x, this.ty, this.pw, this.bb - this.ty)) {
+         this.opcjeScroll = Math.max(0.0F, Math.min(this.opcjeMax, this.opcjeScroll - (float)vertical * 25.0F));
+         return true;
+      }
       if (zakladka != 0 && in(mx, my, this.lx, this.by, this.dx + this.dw - this.lx, this.bb - this.by)) {
          this.tScrollCel -= (float)(vertical * 24.0 * 1.5);
          return true;
@@ -1724,6 +1834,14 @@ public class BazaScreen extends Screen {
    }
 
    public boolean keyPressed(int key, int scan, int mod) {
+      if (zakladka == 3 && !this.pole.isEmpty()) {
+         if (key == 259) {
+            this.wpisz(-1);
+         } else if (key == 256 || key == 257 || key == 335) {
+            this.pole = "";
+         }
+         return true;
+      }
       if (this.profitPole.isFocused()) {
          if (key != 257 && key != 335 && key != 256) {
             return super.keyPressed(key, scan, mod);
@@ -1796,6 +1914,12 @@ public class BazaScreen extends Screen {
    }
 
    public boolean charTyped(char ch, int mod) {
+      if (zakladka == 3 && !this.pole.isEmpty()) {
+         if (ch >= '0' && ch <= '9') {
+            this.wpisz(ch - '0');
+         }
+         return true;
+      }
       if (this.zamykanie >= 0L) {
          return true;
       } else if (this.profitPole.isFocused()) {
