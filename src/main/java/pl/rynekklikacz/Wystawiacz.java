@@ -43,12 +43,32 @@ public final class Wystawiacz {
       List<Zakupy.Zakup> l = new ArrayList<>();
 
       for (Zakupy.Zakup z : Zakupy.wszystkie()) {
-         if (!z.wystawiono && teraz - z.czas < 172800000L) {
+         if (!z.wystawiono && teraz - z.czas < 604800000L) {
             l.add(z);
          }
       }
 
       return l;
+   }
+
+   /** true tylko dla slotu, w którym po zakupie pojawiło się coś nowego */
+   private static boolean nowy(Zakupy.Zakup z, int slot, ItemStack s) {
+      return z.przedtem != null && slot >= 0 && slot < z.przedtem.length && s.getCount() > z.przedtem[slot];
+   }
+
+   /** Najstarszy zakup, którego przedmiot nadal jest w ekwipunku (lista jest od najnowszych). */
+   private static Zakupy.Zakup najstarszy(MinecraftClient mc, List<Zakupy.Zakup> l) {
+      PlayerInventory inv = mc.player.getInventory();
+      for (int i = l.size() - 1; i >= 0; i--) {
+         Zakupy.Zakup z = l.get(i);
+         for (int s = 0; s < 36; s++) {
+            ItemStack st = inv.main.get(s);
+            if (!st.isEmpty() && Skaner.grupa(st).equals(z.grupa) && nowy(z, s, st)) {
+               return z;
+            }
+         }
+      }
+      return null;
    }
 
    public static boolean wTrakcie() {
@@ -121,9 +141,14 @@ public final class Wystawiacz {
             List<Zakupy.Zakup> czekajace = czekajace();
             if (czekajace.isEmpty()) {
                trzymany = ItemStack.EMPTY;
+            } else if (Limit.pelny()) {
+               status = "Limit " + Limit.wystawione() + "/" + Limit.max() + " (" + Limit.nazwaRangi() + "), czekam na sprzedaż";
             } else {
-               przenies(mc, czekajace);
-               wystaw(mc, czekajace);
+               Zakupy.Zakup z = najstarszy(mc, czekajace);
+               if (z != null) {
+                  przenies(mc, List.of(z));
+                  wystaw(mc, List.of(z));
+               }
             }
          }
       }
@@ -133,9 +158,9 @@ public final class Wystawiacz {
       PlayerInventory inv = mc.player.getInventory();
       if (mc.currentScreen == null) {
          for (Zakupy.Zakup z : czekajace) {
-            for (int i = 0; i < 9 && (!z.naPasku || z.auto); i++) {
+            for (int i = 0; i < 9; i++) {
                ItemStack s = (ItemStack)inv.main.get(i);
-               if (!s.isEmpty() && Skaner.grupa(s).equals(z.grupa)) {
+               if (!s.isEmpty() && Skaner.grupa(s).equals(z.grupa) && nowy(z, i, s)) {
                   if (!z.naPasku) {
                      z.naPasku = true;
                      Zakupy.zmieniono();
@@ -165,7 +190,12 @@ public final class Wystawiacz {
                }
             }
 
-            if (!z.naPasku) {
+            boolean naPasku = false;
+            for (int i = 0; i < 9; i++) {
+               ItemStack s = inv.main.get(i);
+               naPasku |= !s.isEmpty() && Skaner.grupa(s).equals(z.grupa) && nowy(z, i, s);
+            }
+            if (!naPasku) {
                long teraz = System.currentTimeMillis();
                if (teraz - ostatniePrzeniesienie < 500L) {
                   return;
@@ -173,7 +203,7 @@ public final class Wystawiacz {
 
                for (int ix = 9; ix < 36; ix++) {
                   ItemStack s = (ItemStack)inv.main.get(ix);
-                  if (!s.isEmpty() && Skaner.grupa(s).equals(z.grupa)) {
+                  if (!s.isEmpty() && Skaner.grupa(s).equals(z.grupa) && nowy(z, ix, s)) {
                      int wolny = -1;
 
                      for (int h = 0; h < 9; h++) {
@@ -228,7 +258,7 @@ public final class Wystawiacz {
          List<Zakupy.Zakup> pasujace = new ArrayList<>();
 
          for (Zakupy.Zakup z : czekajace) {
-            if (z.grupa.equals(grupa)) {
+            if (z.grupa.equals(grupa) && nowy(z, mc.player.getInventory().selectedSlot, reka)) {
                pasujace.add(z);
             }
          }
@@ -244,13 +274,12 @@ public final class Wystawiacz {
                boolean auto = pasujace.stream().anyMatch(zx -> zx.auto);
                if (teraz - trzymanyOd >= (auto ? 250L : 500L)) {
                   trzymany = ItemStack.EMPTY;
-                  int ilosc = reka.getCount();
                   List<Zakupy.Zakup> uzyte = new ArrayList<>();
                   int suma = 0;
                   double koszt = 0.0;
 
                   for (Zakupy.Zakup zx : pasujace) {
-                     if (!uzyte.isEmpty() && suma + zx.ilosc > ilosc) {
+                     if (!uzyte.isEmpty() && suma + zx.ilosc > reka.getCount()) {
                         break;
                      }
 
@@ -259,14 +288,15 @@ public final class Wystawiacz {
                      koszt += zx.cena;
                   }
 
+                  int ilosc = Math.min(reka.getCount(), suma);
                   double kosztSzt = koszt / Math.max(1, suma);
                   double kosztCalosci = kosztSzt * ilosc;
-                  long bezStraty = (long)Math.ceil(kosztCalosci / 0.97) + 1L;
+                  long bezStraty = (long)Math.ceil(kosztCalosci * (1.0 + Ustawienia.profit() / 100.0) / 0.97);
                   Analiza an = Snajper.analizaDowolna(grupa);
                   double rynek = an != null && an.rynkowa > 0.0 ? an.rynkowa : uzyte.get(0).rynkowa;
                   long cel;
                   if (rynek <= 0.0) {
-                     cel = (long)Math.ceil(bezStraty * 1.2);
+                     cel = bezStraty;
                   } else if (rynek >= 100.0) {
                      cel = (long)((Math.floor(rynek) - 1.0) * ilosc);
                   } else {
@@ -277,6 +307,7 @@ public final class Wystawiacz {
                   long cena = Math.max(cel, bezStraty);
                   ClientPlayNetworkHandler net = mc.getNetworkHandler();
                   if (net != null) {
+                     int sl = mc.player.getInventory().selectedSlot;
                      net.sendChatCommand("wystaw " + ilosc + " " + cena);
                      if (auto && przywroc >= 0 && przywroc != mc.player.getInventory().selectedSlot) {
                         mc.player.getInventory().setSelectedSlot(przywroc);
@@ -296,7 +327,14 @@ public final class Wystawiacz {
                         zx.czasWystawienia = teraz;
                      }
 
+                     // połączone stacki: reszta nadal ma być rozpoznana jako kupiona
+                     for (Zakupy.Zakup inny : czekajace()) {
+                        if (inny.przedtem != null && sl < inny.przedtem.length && inny.grupa.equals(grupa)) {
+                           inny.przedtem[sl] = Math.max(0, inny.przedtem[sl] - ilosc);
+                        }
+                     }
                      Zakupy.zmieniono();
+                     Limit.wystawiono(cena, uzyte);
                      double zysk = cena * 0.97 - kosztCalosci;
                      status = "Wystawiono " + uzyte.get(0).nazwa + " za " + BazaScreen.cenaD(cena);
                      mc.getToastManager()
@@ -305,7 +343,7 @@ public final class Wystawiacz {
                               reka.copy(),
                               "Wystawiono!",
                               uzyte.get(0).nazwa + " · " + BazaScreen.cenaD(cena) + (ilosc > 1 ? " (" + ilosc + " szt.)" : ""),
-                              "zysk po 3%: +" + BazaScreen.cenaD(zysk) + (podniesiona ? " · cena bez straty" : " · rynek " + BazaScreen.krotkoD(rynek)),
+                              "zysk po 3%: +" + BazaScreen.cenaD(zysk) + (podniesiona ? " · cena min. z zyskiem" : " · rynek " + BazaScreen.krotkoD(rynek)),
                               -10755185,
                               podniesiona ? -865972 : -10755185
                            )
