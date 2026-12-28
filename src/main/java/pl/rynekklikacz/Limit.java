@@ -60,11 +60,12 @@ public final class Limit {
    }
 
    public static int wybrana() {
-      return dane().ranga;
+      return 0; // ranga jest zawsze wykrywana automatycznie
    }
 
    public static void nastepnaRanga() {
-      dane().ranga = (dane().ranga + 1) % RANGI.length;
+      // Zachowane dla zgodności ze starszymi zapisami; ręczny wybór jest wyłączony.
+      dane().ranga = 0;
       blokada = 0;
       zapisz();
    }
@@ -91,7 +92,7 @@ public final class Limit {
    }
 
    private static int ranga() {
-      return dane().ranga == 0 ? wykryta() : dane().ranga;
+      return wykryta();
    }
 
    public static String nazwaRangi() {
@@ -126,13 +127,17 @@ public final class Limit {
    public static void sprzedano(double kwota) {
       blokada = 0;
       if (dane().oferty.isEmpty()) return;
-      int i = 0;
+      int i = -1;
+      double najlepsza = Double.MAX_VALUE;
       for (int j = 0; j < dane().oferty.size(); j++) {
-         if (Math.abs(dane().oferty.get(j).cena - kwota) <= kwota * 0.04) {
+         double roznica = Math.abs(dane().oferty.get(j).cena - kwota);
+         if (roznica <= Math.max(2.0, Math.abs(kwota) * 0.04) && roznica < najlepsza) {
+            najlepsza = roznica;
             i = j;
-            break;
          }
       }
+      // Jeśli title nie zawiera kwoty zgodnej z ofertą, nie zwalniaj losowego miejsca.
+      if (i < 0) return;
       dane().oferty.remove(i);
       zapisz();
    }
