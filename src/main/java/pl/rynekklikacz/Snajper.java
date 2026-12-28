@@ -57,6 +57,7 @@ public final class Snajper {
    private static long kiedyPusto;
    private static int proby;
    private static int przed;
+   private static int[] sloty;
    private static boolean czatOk;
    private static int kupione;
    public static String status = "";
@@ -193,6 +194,11 @@ public final class Snajper {
                   proby = 0;
                   czatOk = false;
                   przed = ile(mc, cel);
+                  sloty = new int[36];
+                  for (int i = 0; i < 36; i++) {
+                     ItemStack o = mc.player.getInventory().main.get(i);
+                     sloty[i] = !o.isEmpty() && Skaner.grupa(o).equals(w.grupa()) ? o.getCount() : 0;
+                  }
                   status = "Kupuję " + w.nazwa + " za " + BazaScreen.cenaD(w.cena);
                   stan = Snajper.Stan.OFERTA;
                   tick(mc);
@@ -352,6 +358,7 @@ public final class Snajper {
       z.zysk = an == null ? 0 : an.zysk(w.zaSztukeD()) * w.ilosc;
       z.proby = Math.max(1, proby);
       z.item = w.item;
+      z.przedtem = sloty;
       z.auto = Ustawienia.autoWystaw();
       Zakupy.dodaj(z);
       if (z.auto && mc.currentScreen != null) {
