@@ -12,7 +12,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.12
-      - run: gradle build --no-daemon
+      - run: gradle build --no-daemon 2>&1 | tee build.log
+        shell: bash
+      - name: Pokaz bledy
+        if: failure()
+        run: |
+          grep -E -A3 "error:|What went wrong" build.log | head -150 > bledy.txt || true
+          echo '### Błędy builda' >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          cat bledy.txt >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          echo "::error::$(head -c 3500 bledy.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
       - uses: actions/upload-artifact@v4
         with:
           name: EasyRynek
