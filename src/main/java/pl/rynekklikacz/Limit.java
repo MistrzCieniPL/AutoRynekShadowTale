@@ -60,12 +60,11 @@ public final class Limit {
    }
 
    public static int wybrana() {
-      return 0; // ranga jest zawsze wykrywana automatycznie
+      return Math.floorMod(dane().ranga, RANGI.length);
    }
 
    public static void nastepnaRanga() {
-      // Zachowane dla zgodności ze starszymi zapisami; ręczny wybór jest wyłączony.
-      dane().ranga = 0;
+      dane().ranga = (wybrana() + 1) % RANGI.length;
       blokada = 0;
       zapisz();
    }
@@ -92,11 +91,11 @@ public final class Limit {
    }
 
    private static int ranga() {
-      return wykryta();
+      return wybrana() == 0 ? wykryta() : wybrana();
    }
 
    public static String nazwaRangi() {
-      return RANGI[ranga()];
+      return wybrana() == 0 ? "Auto (" + RANGI[wykryta()] + ")" : RANGI[wybrana()];
    }
 
    public static int max() {
@@ -144,7 +143,14 @@ public final class Limit {
 
    /** Ręczne zwolnienie miejsca z zakładki Opcje. */
    public static void zwolnij() {
-      sprzedano(-1);
+      if (dane().oferty.isEmpty()) return;
+      int najstarsza = 0;
+      for (int i = 1; i < dane().oferty.size(); i++) {
+         if (dane().oferty.get(i).czas < dane().oferty.get(najstarsza).czas) najstarsza = i;
+      }
+      dane().oferty.remove(najstarsza);
+      blokada = 0;
+      zapisz();
    }
 
    /** Serwer odmówił wystawienia z powodu limitu. */
