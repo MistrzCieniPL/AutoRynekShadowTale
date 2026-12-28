@@ -511,24 +511,6 @@ public class BazaScreen extends Screen {
       float puls = (float)(Math.sin(Util.getMeasuringTimeMs() / 200.0) * 0.5 + 0.5);
       this.text(c, "●", wx + 8, hy + 7, Klikacz.dziala() ? Draw.mix(0xFF171D2B, stc, 0.4F + 0.6F * puls) : 0xFF65738D);
       this.text(c, Draw.trim(tr, st, ww / 2), wx + 18, hy + 7, stc);
-      boolean auto = Ustawienia.autoWystaw();
-      String at = auto ? "Auto /wystaw: ON" : "Auto /wystaw: OFF";
-      int atw = tr.getWidth(at) + 12;
-      int atx = wx + ww - 6 - atw;
-      boolean ha = in(mx, my, atx, hy + 3, atw, 15);
-      int ak = auto ? POZIOMY[0] : 0xFF65738D;
-      Draw.box(c, atx, hy + 3, atw, 15, this.a(Draw.mix(0xFF171D2B, ak, auto ? 0.22F : (ha ? 0.12F : 0.0F))), this.a(!ha && !auto ? 0xFF35435B : ak));
-      this.text(c, at, atx + 6, hy + 7, auto ? Draw.lighten(ak) : (ha ? 0xFFF2F5FF : 0xFF65738D));
-      this.hots.add(new BazaScreen.Hot(atx, hy + 3, atw, 15, () -> Ustawienia.autoWystaw(!Ustawienia.autoWystaw())));
-      boolean pow = Ustawienia.autoPowrot();
-      String ptx = pow ? "Powrót /ah: ON" : "Powrót /ah: OFF";
-      int ptw = tr.getWidth(ptx) + 12;
-      int ptxx = atx - 4 - ptw;
-      boolean hpw = in(mx, my, ptxx, hy + 3, ptw, 15);
-      int pk = pow ? 0xFF9B7BFF : 0xFF65738D;
-      Draw.box(c, ptxx, hy + 3, ptw, 15, this.a(Draw.mix(0xFF171D2B, pk, pow ? 0.22F : (hpw ? 0.12F : 0.0F))), this.a(!hpw && !pow ? 0xFF35435B : pk));
-      this.text(c, ptx, ptxx + 6, hy + 7, pow ? Draw.lighten(pk) : (hpw ? 0xFFF2F5FF : 0xFF65738D));
-      this.hots.add(new BazaScreen.Hot(ptxx, hy + 3, ptw, 15, () -> Ustawienia.autoPowrot(!Ustawienia.autoPowrot())));
       List<Object> wiersze = new ArrayList<>();
       List<BazaScreen.Grupa> chciane = new ArrayList<>();
 
