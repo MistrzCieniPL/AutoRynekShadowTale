@@ -22,10 +22,8 @@ public final class Pilnuj {
 
    public static void stop() {
       MinecraftClient mc = MinecraftClient.getInstance();
-      if (etap != 0) {
-         mc.options.forwardKey.setPressed(false);
-         mc.options.backKey.setPressed(false);
-      }
+      mc.options.forwardKey.setPressed(false);
+      mc.options.backKey.setPressed(false);
       etap = 0;
       powrot = 0;
       ostatniRuch = 0;
@@ -41,6 +39,14 @@ public final class Pilnuj {
       if (ostatniRuch == 0) ostatniRuch = teraz;
 
       if (etap != 0) {
+         if (mc.currentScreen != null) {
+            mc.options.forwardKey.setPressed(false);
+            mc.options.backKey.setPressed(false);
+            etap = 0;
+            ostatniRuch = teraz;
+            powrot = teraz + 600L;
+            return;
+         }
          ticki++;
          double droga = Math.hypot(mc.player.getX() - x0, mc.player.getZ() - z0);
          if (etap == 1) {
@@ -65,12 +71,18 @@ public final class Pilnuj {
       if (Snajper.zajety() || Wystawiacz.wTrakcie()) return;
 
       if (Reguly.antyAfk() && teraz - ostatniRuch >= CO_ILE) {
-         if (mc.currentScreen instanceof HandledScreen) mc.player.closeHandledScreen();
+         if (mc.currentScreen instanceof HandledScreen) {
+            mc.player.closeHandledScreen();
+            powrot = teraz + 900L;
+            ostatniRuch = teraz;
+            return;
+         }
          if (mc.currentScreen == null) {
             x0 = mc.player.getX();
             z0 = mc.player.getZ();
             ticki = 0;
             etap = 1;
+            powrot = teraz + 1800L;
          }
          return;
       }
