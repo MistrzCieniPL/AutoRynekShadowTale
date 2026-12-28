@@ -41,7 +41,7 @@ public class BazaScreen extends Screen {
    private static final int ENCHANT = -4875009;
    private static final int TANIO = -10755185;
    private static final int DROGO = -1082517;
-   private static final int[] POZIOMY = new int[]{-10755185, -865972, -1090725};
+   private static final int[] POZIOMY = new int[]{-10755185, 0xFF9B7BFF, -1090725};
    private static final String[] SORTY = new String[]{"Najnowsze", "Nazwa", "Cena", "Okazje"};
    private static final ItemStack LOGO = new ItemStack(Items.SPYGLASS);
    private static final SimpleDateFormat DATA = new SimpleDateFormat("dd.MM HH:mm");
@@ -135,8 +135,8 @@ public class BazaScreen extends Screen {
       this.szukaj = new TextFieldWidget(this.textRenderer, 0, 0, 100, 10, Text.literal("Szukaj"));
       this.szukaj.setDrawsBackground(false);
       this.szukaj.setMaxLength(64);
-      this.szukaj.setEditableColor(-1512205);
-      this.szukaj.setPlaceholder(Text.literal("Szukaj: nazwa, enchant, lore, id…").withColor(-10919566));
+      this.szukaj.setEditableColor(0xFFF2F5FF);
+      this.szukaj.setPlaceholder(Text.literal("Szukaj: nazwa, enchant, lore, id…").withColor(0xFF65738D));
       this.szukaj.setText(szukane);
       this.szukaj.setChangedListener(v -> {
          szukane = v;
@@ -146,8 +146,8 @@ public class BazaScreen extends Screen {
       this.zakres = new TextFieldWidget(this.textRenderer, 0, 0, 60, 10, Text.literal("Zakres"));
       this.zakres.setDrawsBackground(false);
       this.zakres.setMaxLength(24);
-      this.zakres.setEditableColor(-1512205);
-      this.zakres.setPlaceholder(Text.literal("np. 26d").withColor(-10919566));
+      this.zakres.setEditableColor(0xFFF2F5FF);
+      this.zakres.setPlaceholder(Text.literal("np. 26d").withColor(0xFF65738D));
       this.addDrawableChild(this.zakres);
       this.profitPole = new TextFieldWidget(this.textRenderer, 0, 0, 20, 10, Text.literal("Profit"));
       this.profitPole.setDrawsBackground(false);
@@ -416,15 +416,15 @@ public class BazaScreen extends Screen {
       TextRenderer tr = this.textRenderer;
       int wx = this.lx;
       int ww = this.dx + this.dw - this.lx;
-      Draw.box(c, wx, this.by, ww, this.bb - this.by, this.a(-15986924), this.a(-14275269));
+      Draw.box(c, wx, this.by, ww, this.bb - this.by, this.a(0xFF171D2B), this.a(0xFF35435B));
       int hy = this.by + 1;
-      c.fill(wx + 1, hy, wx + ww - 1, hy + 22 - 1, this.a(-15591904));
-      c.fill(wx + 1, hy + 22 - 1, wx + ww - 1, hy + 22, this.a(-14275269));
+      c.fill(wx + 1, hy, wx + ww - 1, hy + 22 - 1, this.a(0xFF151B2A));
+      c.fill(wx + 1, hy + 22 - 1, wx + ww - 1, hy + 22, this.a(0xFF35435B));
       String w = "‹ Wróć";
       int bw = tr.getWidth(w) + 12;
       boolean h = in(mx, my, wx + 4, hy + 3, bw, 15);
-      Draw.box(c, wx + 4, hy + 3, bw, 15, this.a(h ? Draw.mix(-15986924, -13643391, 0.2F) : -15986924), this.a(h ? -13643391 : -14275269));
-      this.text(c, w, wx + 10, hy + 7, h ? -13643391 : -7629657);
+      Draw.box(c, wx + 4, hy + 3, bw, 15, this.a(h ? Draw.mix(0xFF171D2B, 0xFF35D9E8, 0.2F) : 0xFF171D2B), this.a(h ? 0xFF35D9E8 : 0xFF35435B));
+      this.text(c, w, wx + 10, hy + 7, h ? 0xFF35D9E8 : 0xFF9BA8C0);
       this.hots.add(new BazaScreen.Hot(wx + 4, hy + 3, bw, 15, this::zamknijWykres));
       int cx = wx + bw + 10;
 
@@ -434,9 +434,9 @@ public class BazaScreen extends Screen {
          boolean wl = this.wykres.preset == i;
          boolean ch = in(mx, my, cx, hy + 3, cw, 15);
          Draw.box(
-            c, cx, hy + 3, cw, 15, this.a(wl ? Draw.mix(-15986924, -865972, 0.3F) : (ch ? -15196630 : -15986924)), this.a(!wl && !ch ? -14275269 : -865972)
+            c, cx, hy + 3, cw, 15, this.a(wl ? Draw.mix(0xFF171D2B, 0xFF9B7BFF, 0.3F) : (ch ? -15196630 : 0xFF171D2B)), this.a(!wl && !ch ? 0xFF35435B : 0xFF9B7BFF)
          );
-         this.text(c, l, cx + 4, hy + 7, wl ? Draw.lighten(-865972) : -7629657);
+         this.text(c, l, cx + 4, hy + 7, wl ? Draw.lighten(0xFF9B7BFF) : 0xFF9BA8C0);
          int nr = i;
          this.hots.add(new BazaScreen.Hot(cx, hy + 3, cw, 15, () -> {
             this.wykres.ustaw(nr);
@@ -449,8 +449,8 @@ public class BazaScreen extends Screen {
       int fw = 76;
       int fx = wx + ww - 6 - fw;
       boolean blad = Util.getMeasuringTimeMs() < this.zakresBlad;
-      int obrys = blad ? -1090725 : (this.zakres.isFocused() ? -865972 : (in(mx, my, fx, hy + 3, fw, 15) ? -12892839 : -14275269));
-      Draw.box(c, fx, hy + 3, fw, 15, this.a(-16250354), this.a(obrys));
+      int obrys = blad ? -1090725 : (this.zakres.isFocused() ? 0xFF9B7BFF : (in(mx, my, fx, hy + 3, fw, 15) ? 0xFF536A8C : 0xFF35435B));
+      Draw.box(c, fx, hy + 3, fw, 15, this.a(0xFF0D111B), this.a(obrys));
       this.hots.add(new BazaScreen.Hot(fx, hy + 3, fw, 15, () -> {
          this.setFocused(this.zakres);
          this.zostawFokus = true;
@@ -461,7 +461,7 @@ public class BazaScreen extends Screen {
       if (cx + 4 < fx) {
          String opis = "Zakres:";
          if (cx + tr.getWidth(opis) + 8 < fx) {
-            this.text(c, opis, fx - 4 - tr.getWidth(opis), hy + 7, -10919566);
+            this.text(c, opis, fx - 4 - tr.getWidth(opis), hy + 7, 0xFF65738D);
          }
       }
 
@@ -469,8 +469,8 @@ public class BazaScreen extends Screen {
       int iy = this.by + 22 + 4;
       String zakresTxt = this.wykres.opisZakresu();
       int zw = tr.getWidth(zakresTxt);
-      this.text(c, this.przytnij(this.wykresGrupa.wzor.stack().getFormattedName(), ww - zw - 24), wx + 8, iy, -1512205);
-      this.text(c, zakresTxt, wx + ww - 8 - zw, iy, -7629657);
+      this.text(c, this.przytnij(this.wykresGrupa.wzor.stack().getFormattedName(), ww - zw - 24), wx + 8, iy, 0xFFF2F5FF);
+      this.text(c, zakresTxt, wx + ww - 8 - zw, iy, 0xFF9BA8C0);
       int gy = iy + 12;
       this.wykres.render(c, wx + 6, gy, ww - 12, this.bb - gy - 6, mx, my);
       this.warstwa = 1.0F;
@@ -493,7 +493,7 @@ public class BazaScreen extends Screen {
          int th = Math.max(18, lh * lh / tresc);
          int tyy = top + Math.round((lh - th) * (this.tScroll / max));
          c.fill(wx + ww - 4, top + 2, wx + ww - 2, this.bb - 2, this.a(352321535));
-         c.fill(wx + ww - 4, tyy + 2, wx + ww - 2, tyy + th - 2, this.a(wLiscie ? -7629657 : -12892839));
+         c.fill(wx + ww - 4, tyy + 2, wx + ww - 2, tyy + th - 2, this.a(wLiscie ? 0xFF9BA8C0 : 0xFF536A8C));
       }
    }
 
@@ -502,15 +502,33 @@ public class BazaScreen extends Screen {
       int wx = this.lx;
       int ww = this.dx + this.dw - this.lx;
       this.warstwa = this.przejscie;
-      Draw.box(c, wx, this.by, ww, this.bb - this.by, this.a(-15986924), this.a(-14275269));
+      Draw.box(c, wx, this.by, ww, this.bb - this.by, this.a(0xFF171D2B), this.a(0xFF35435B));
       int hy = this.by + 1;
-      c.fill(wx + 1, hy, wx + ww - 1, hy + 22 - 1, this.a(-15591904));
-      c.fill(wx + 1, hy + 22 - 1, wx + ww - 1, hy + 22, this.a(-14275269));
+      c.fill(wx + 1, hy, wx + ww - 1, hy + 22 - 1, this.a(0xFF151B2A));
+      c.fill(wx + 1, hy + 22 - 1, wx + ww - 1, hy + 22, this.a(0xFF35435B));
       String st = Snajper.zajety() ? Snajper.status : (Klikacz.dziala() ? "Poluje na rynku · kupiono " + Snajper.kupione() : "Czeka na Start na rynku");
-      int stc = Snajper.zajety() ? -865972 : (Klikacz.dziala() ? POZIOMY[0] : -10919566);
+      int stc = Snajper.zajety() ? 0xFF9B7BFF : (Klikacz.dziala() ? POZIOMY[0] : 0xFF65738D);
       float puls = (float)(Math.sin(Util.getMeasuringTimeMs() / 200.0) * 0.5 + 0.5);
-      this.text(c, "●", wx + 8, hy + 7, Klikacz.dziala() ? Draw.mix(-15986924, stc, 0.4F + 0.6F * puls) : -10919566);
+      this.text(c, "●", wx + 8, hy + 7, Klikacz.dziala() ? Draw.mix(0xFF171D2B, stc, 0.4F + 0.6F * puls) : 0xFF65738D);
       this.text(c, Draw.trim(tr, st, ww / 2), wx + 18, hy + 7, stc);
+      boolean auto = Ustawienia.autoWystaw();
+      String at = auto ? "Auto /wystaw: ON" : "Auto /wystaw: OFF";
+      int atw = tr.getWidth(at) + 12;
+      int atx = wx + ww - 6 - atw;
+      boolean ha = in(mx, my, atx, hy + 3, atw, 15);
+      int ak = auto ? POZIOMY[0] : 0xFF65738D;
+      Draw.box(c, atx, hy + 3, atw, 15, this.a(Draw.mix(0xFF171D2B, ak, auto ? 0.22F : (ha ? 0.12F : 0.0F))), this.a(!ha && !auto ? 0xFF35435B : ak));
+      this.text(c, at, atx + 6, hy + 7, auto ? Draw.lighten(ak) : (ha ? 0xFFF2F5FF : 0xFF65738D));
+      this.hots.add(new BazaScreen.Hot(atx, hy + 3, atw, 15, () -> Ustawienia.autoWystaw(!Ustawienia.autoWystaw())));
+      boolean pow = Ustawienia.autoPowrot();
+      String ptx = pow ? "Powrót /ah: ON" : "Powrót /ah: OFF";
+      int ptw = tr.getWidth(ptx) + 12;
+      int ptxx = atx - 4 - ptw;
+      boolean hpw = in(mx, my, ptxx, hy + 3, ptw, 15);
+      int pk = pow ? 0xFF9B7BFF : 0xFF65738D;
+      Draw.box(c, ptxx, hy + 3, ptw, 15, this.a(Draw.mix(0xFF171D2B, pk, pow ? 0.22F : (hpw ? 0.12F : 0.0F))), this.a(!hpw && !pow ? 0xFF35435B : pk));
+      this.text(c, ptx, ptxx + 6, hy + 7, pow ? Draw.lighten(pk) : (hpw ? 0xFFF2F5FF : 0xFF65738D));
+      this.hots.add(new BazaScreen.Hot(ptxx, hy + 3, ptw, 15, () -> Ustawienia.autoPowrot(!Ustawienia.autoPowrot())));
       List<Object> wiersze = new ArrayList<>();
       List<BazaScreen.Grupa> chciane = new ArrayList<>();
 
@@ -543,8 +561,8 @@ public class BazaScreen extends Screen {
          if (ry + 24 >= top && ry <= this.bb) {
             Object o = wiersze.get(i);
             if (o instanceof String naglowek) {
-               this.text(c, naglowek, wx + 8, ry + 12, -7629657);
-               c.fill(wx + 8 + tr.getWidth(naglowek) + 6, ry + 16, wx + ww - 8, ry + 17, this.a(-14275269));
+               this.text(c, naglowek, wx + 8, ry + 12, 0xFF9BA8C0);
+               c.fill(wx + 8 + tr.getWidth(naglowek) + 6, ry + 16, wx + ww - 8, ry + 17, this.a(0xFF35435B));
             } else {
                BazaScreen.Grupa gx = (BazaScreen.Grupa)o;
                boolean chce = Snajper.chce(gx.klucz);
@@ -556,13 +574,13 @@ public class BazaScreen extends Screen {
                   this.hover.remove(o);
                }
 
-               c.fill(wx + 2, ry, wx + ww - 2, ry + 24 - 1, this.a(Draw.mix(chce ? Draw.mix(-15986924, -865972, 0.06F) : -15986924, -15196630, hv)));
+               c.fill(wx + 2, ry, wx + ww - 2, ry + 24 - 1, this.a(Draw.mix(chce ? Draw.mix(0xFF171D2B, 0xFF9B7BFF, 0.06F) : 0xFF171D2B, -15196630, hv)));
                if (chce) {
-                  c.fill(wx + 2, ry + 3, wx + 4, ry + 24 - 4, this.a(-865972));
+                  c.fill(wx + 2, ry + 3, wx + 4, ry + 24 - 4, this.a(0xFF9B7BFF));
                }
 
                int ix = wx + 8;
-               Draw.box(c, ix, ry + 2, 20, 20, this.a(-16250354), this.a(chce ? Draw.mix(-14275269, -865972, 0.6F) : -14275269));
+               Draw.box(c, ix, ry + 2, 20, 20, this.a(0xFF0D111B), this.a(chce ? Draw.mix(0xFF35435B, 0xFF9B7BFF, 0.6F) : 0xFF35435B));
                ItemStack st2 = gx.wzor.stack();
                if (this.e > 0.4F && this.przejscie > 0.3F) {
                   c.drawItem(st2, ix + 2, ry + 4);
@@ -579,27 +597,27 @@ public class BazaScreen extends Screen {
                int bx = wx + ww - 10 - bw;
                boolean hb = in(mx, my, bx, ry + 4, bw, 16);
                if (chce) {
-                  Draw.box(c, bx, ry + 4, bw, 16, this.a(hb ? Draw.mix(-865972, -1090725, 0.5F) : -865972), this.a(hb ? -1090725 : -865972));
+                  Draw.box(c, bx, ry + 4, bw, 16, this.a(hb ? Draw.mix(0xFF9B7BFF, -1090725, 0.5F) : 0xFF9B7BFF), this.a(hb ? -1090725 : 0xFF9B7BFF));
                } else {
-                  Draw.box(c, bx, ry + 4, bw, 16, this.a(hb ? Draw.mix(-15986924, -13643391, 0.25F) : -15986924), this.a(hb ? -13643391 : -14275269));
+                  Draw.box(c, bx, ry + 4, bw, 16, this.a(hb ? Draw.mix(0xFF171D2B, 0xFF35D9E8, 0.25F) : 0xFF171D2B), this.a(hb ? 0xFF35D9E8 : 0xFF35435B));
                }
 
                String btw = chce && hb ? "✕ Usuń" : bt;
-               this.text(c, btw, bx + (bw - tr.getWidth(btw)) / 2, ry + 8, chce ? -16379124 : (hb ? -13643391 : -7629657));
+               this.text(c, btw, bx + (bw - tr.getWidth(btw)) / 2, ry + 8, chce ? -16379124 : (hb ? 0xFF35D9E8 : 0xFF9BA8C0));
                this.hots.add(new BazaScreen.Hot(bx, Math.max(top, ry + 4), bw, Math.min(16, Math.max(0, this.bb - ry - 4)), () -> Snajper.przelacz(gx.klucz)));
                String prog = an.jestLow() ? "kupuj ≤ " + cenaD(an.progLow) : "brak ceny";
                String rynek = an.rynkowa > 0.0 ? "rynek " + cenaD(an.rynkowa) : "";
                int pw1 = Math.max(tr.getWidth(prog), tr.getWidth(rynek));
                int prx = bx - 10 - pw1;
-               this.text(c, prog, bx - 10 - tr.getWidth(prog), ry + 4, an.jestLow() ? POZIOMY[0] : -10919566);
-               this.text(c, rynek, bx - 10 - tr.getWidth(rynek), ry + 14, -10919566);
+               this.text(c, prog, bx - 10 - tr.getWidth(prog), ry + 4, an.jestLow() ? POZIOMY[0] : 0xFF65738D);
+               this.text(c, rynek, bx - 10 - tr.getWidth(rynek), ry + 14, 0xFF65738D);
                int nx = ix + 26;
                int nw = prx - 8 - nx;
-               this.text(c, this.przytnij(gx.wzor.stack().getFormattedName(), nw), nx, ry + 4, -1512205);
+               this.text(c, this.przytnij(gx.wzor.stack().getFormattedName(), nw), nx, ry + 4, 0xFFF2F5FF);
                String drugi = gx.wzor.kolorowa()
                   ? "każde enchanty · " + gx.oferty.size() + " ofert"
                   : (!gx.wzor.enchanty.isEmpty() ? String.join(", ", gx.wzor.enchanty) : gx.oferty.size() + " ofert");
-               this.text(c, Draw.trim(tr, drugi, nw), nx, ry + 14, gx.wzor.kolorowa() ? -10919566 : -4875009);
+               this.text(c, Draw.trim(tr, drugi, nw), nx, ry + 14, gx.wzor.kolorowa() ? 0xFF65738D : -4875009);
             }
          }
       }
@@ -607,8 +625,8 @@ public class BazaScreen extends Screen {
       if (chciane.isEmpty() && szukane.isBlank()) {
          String a1 = "Nic jeszcze nie kupujesz";
          String a2 = "Wpisz nazwę w wyszukiwarce i kliknij „+ Dodaj”";
-         this.text(c, a1, wx + (ww - tr.getWidth(a1)) / 2, top + (this.bb - top) / 2 - 6, -7629657);
-         this.text(c, a2, wx + (ww - tr.getWidth(a2)) / 2, top + (this.bb - top) / 2 + 6, -10919566);
+         this.text(c, a1, wx + (ww - tr.getWidth(a1)) / 2, top + (this.bb - top) / 2 - 6, 0xFF9BA8C0);
+         this.text(c, a2, wx + (ww - tr.getWidth(a2)) / 2, top + (this.bb - top) / 2 + 6, 0xFF65738D);
       }
 
       c.disableScissor();
@@ -621,7 +639,7 @@ public class BazaScreen extends Screen {
       int wx = this.lx;
       int ww = this.dx + this.dw - this.lx;
       this.warstwa = this.przejscie;
-      Draw.box(c, wx, this.by, ww, this.bb - this.by, this.a(-15986924), this.a(-14275269));
+      Draw.box(c, wx, this.by, ww, this.bb - this.by, this.a(0xFF171D2B), this.a(0xFF35435B));
       List<Zakupy.Zakup> lista = new ArrayList<>();
       String q = szukane.toLowerCase(Locale.ROOT).trim();
       long wydano = 0L;
@@ -636,14 +654,14 @@ public class BazaScreen extends Screen {
       }
 
       int hy = this.by + 1;
-      c.fill(wx + 1, hy, wx + ww - 1, hy + 22 - 1, this.a(-15591904));
-      c.fill(wx + 1, hy + 22 - 1, wx + ww - 1, hy + 22, this.a(-14275269));
+      c.fill(wx + 1, hy, wx + ww - 1, hy + 22 - 1, this.a(0xFF151B2A));
+      c.fill(wx + 1, hy + 22 - 1, wx + ww - 1, hy + 22, this.a(0xFF35435B));
       int sx2 = wx + 8;
       String s1 = "Kupiono: " + lista.size();
-      this.text(c, s1, sx2, hy + 7, -1512205);
+      this.text(c, s1, sx2, hy + 7, 0xFFF2F5FF);
       sx2 += tr.getWidth(s1) + 14;
       String s2 = "Wydano: " + cenaD(wydano);
-      this.text(c, s2, sx2, hy + 7, -865972);
+      this.text(c, s2, sx2, hy + 7, 0xFF9B7BFF);
       sx2 += tr.getWidth(s2) + 14;
       String s3 = "Szacowany zysk: +" + cenaD(zysk);
       this.text(c, s3, sx2, hy + 7, POZIOMY[0]);
@@ -664,10 +682,10 @@ public class BazaScreen extends Screen {
                this.hover.remove(zx);
             }
 
-            c.fill(wx + 2, ry, wx + ww - 2, ry + 24 - 1, this.a(Draw.mix(-15986924, -15196630, hv)));
+            c.fill(wx + 2, ry, wx + ww - 2, ry + 24 - 1, this.a(Draw.mix(0xFF171D2B, -15196630, hv)));
             c.fill(wx + 2, ry + 3, wx + 4, ry + 24 - 4, this.a(POZIOMY[0]));
             int ix = wx + 8;
-            Draw.box(c, ix, ry + 2, 20, 20, this.a(-16250354), this.a(-14275269));
+            Draw.box(c, ix, ry + 2, 20, 20, this.a(0xFF0D111B), this.a(0xFF35435B));
             ItemStack st2 = zx.stack();
             if (this.e > 0.4F && this.przejscie > 0.3F) {
                c.drawItem(st2, ix + 2, ry + 4);
@@ -678,24 +696,25 @@ public class BazaScreen extends Screen {
                this.tooltip = st2;
             }
 
-            String zy = zx.sprzedano ? ((zx.zyskRzeczywisty >= 0 ? "+" : "") + cenaD(zx.zyskRzeczywisty)) : ("+" + cenaD(zx.zysk));
+            String zy = "+" + cenaD(zx.zysk);
             String kiedy = DATA.format(new Date(zx.czas)) + " · " + temu(zx.czas);
             int pw1 = Math.max(tr.getWidth(zy), tr.getWidth(kiedy));
             int prawa = wx + ww - 10;
             this.text(c, zy, prawa - tr.getWidth(zy), ry + 4, POZIOMY[0]);
-            this.text(c, kiedy, prawa - tr.getWidth(kiedy), ry + 14, -10919566);
+            this.text(c, kiedy, prawa - tr.getWidth(kiedy), ry + 14, 0xFF65738D);
             int nx = ix + 26;
             int nw = prawa - pw1 - 10 - nx;
-            this.text(c, this.przytnij(st2.getFormattedName(), nw), nx, ry + 4, -1512205);
-            String d = zx.sprzedano
-               ? "Kupiono za " + cenaD(zx.cena) + " · sprzedano za " + cenaD(zx.cenaSprzedazy) + " · zysk " + cenaD(zx.zyskRzeczywisty)
-               : cenaD(zx.cena) + (zx.ilosc > 1 ? " (" + zx.ilosc + " szt.)" : "") + " · " + zx.proby
-                  + (zx.proby == 1 ? " próba" : (zx.proby < 5 ? " próby" : " prób"));
-            String stan = zx.sprzedano ? "sprzedano" : (zx.wystawiono ? "wystawiono za " + cenaD(zx.cenaWystawienia) : (zx.naPasku ? "na pasku · weź do ręki" : "czeka na przeniesienie"));
+            this.text(c, this.przytnij(st2.getFormattedName(), nw), nx, ry + 4, 0xFFF2F5FF);
+            String d = cenaD(zx.cena)
+               + (zx.ilosc > 1 ? " (" + zx.ilosc + " szt.)" : "")
+               + " · "
+               + zx.proby
+               + (zx.proby == 1 ? " próba" : (zx.proby < 5 ? " próby" : " prób"));
+            String stan = zx.wystawiono ? "wystawiono za " + cenaD(zx.cenaWystawienia) : (zx.naPasku ? "na pasku · weź do ręki" : "czeka na przeniesienie");
             int dw2 = tr.getWidth(d);
-            this.text(c, Draw.trim(tr, d, nw), nx, ry + 14, -865972);
+            this.text(c, Draw.trim(tr, d, nw), nx, ry + 14, 0xFF9B7BFF);
             if (dw2 + 10 < nw) {
-               this.text(c, Draw.trim(tr, "· " + stan, nw - dw2 - 4), nx + dw2 + 4, ry + 14, zx.wystawiono ? POZIOMY[0] : -7629657);
+               this.text(c, Draw.trim(tr, "· " + stan, nw - dw2 - 4), nx + dw2 + 4, ry + 14, zx.wystawiono ? POZIOMY[0] : 0xFF9BA8C0);
             }
          }
       }
@@ -703,8 +722,8 @@ public class BazaScreen extends Screen {
       if (lista.isEmpty()) {
          String a1 = Zakupy.wszystkie().isEmpty() ? "Brak zakupów" : "Nic nie pasuje";
          String a2 = "Snajper kupuje zaznaczone przedmioty po kliknięciu Start na rynku";
-         this.text(c, a1, wx + (ww - tr.getWidth(a1)) / 2, top + (this.bb - top) / 2 - 6, -7629657);
-         this.text(c, Draw.trim(tr, a2, ww - 16), wx + (ww - Math.min(tr.getWidth(a2), ww - 16)) / 2, top + (this.bb - top) / 2 + 6, -10919566);
+         this.text(c, a1, wx + (ww - tr.getWidth(a1)) / 2, top + (this.bb - top) / 2 - 6, 0xFF9BA8C0);
+         this.text(c, Draw.trim(tr, a2, ww - 16), wx + (ww - Math.min(tr.getWidth(a2), ww - 16)) / 2, top + (this.bb - top) / 2 + 6, 0xFF65738D);
       }
 
       c.disableScissor();
@@ -794,9 +813,9 @@ public class BazaScreen extends Screen {
          Draw.rect(c, this.x - i, this.y - i + 2, this.pw + i * 2, this.ph + i * 2, this.a(Draw.alpha(0, 34 - i * 3)));
       }
 
-      Draw.box(c, this.x, this.y, this.pw, this.ph, this.a(-233827559), this.a(-14275269));
-      c.fillGradient(this.x + 1, this.y + 1, this.x + this.pw - 1, this.y + 36, this.a(-14933455), this.a(-15591904));
-      c.fill(this.x + 1, this.y + 36, this.x + this.pw - 1, this.y + 36 + 1, this.a(-14275269));
+      Draw.box(c, this.x, this.y, this.pw, this.ph, this.a(0xE8171B2A), this.a(0xFF35435B));
+      c.fillGradient(this.x + 1, this.y + 1, this.x + this.pw - 1, this.y + 36, this.a(0xFF20283A), this.a(0xFF151B2A));
+      c.fill(this.x + 1, this.y + 36, this.x + this.pw - 1, this.y + 36 + 1, this.a(0xFF35435B));
       float blask = (float)(teraz % 3200L) / 3200.0F;
       int bx = this.x + 1 + (int)((this.pw + 120) * blask) - 60;
 
@@ -804,31 +823,31 @@ public class BazaScreen extends Screen {
          float d = Math.abs(this.x + 1 + i - bx) / 60.0F;
          float k = Math.max(Math.max(0.0F, 1.0F - i / 140.0F), d < 1.0F ? (1.0F - d) * 0.7F : 0.0F);
          if (k > 0.0F) {
-            c.fill(this.x + 1 + i, this.y + 36, this.x + 2 + i, this.y + 36 + 1, this.a(Draw.mix(-14275269, -13643391, k)));
+            c.fill(this.x + 1 + i, this.y + 36, this.x + 2 + i, this.y + 36 + 1, this.a(Draw.mix(0xFF35435B, 0xFF35D9E8, k)));
          }
       }
 
-      Draw.box(c, this.x + 8, this.y + 8, 20, 20, this.a(-15986924), this.a(-14910899));
+      Draw.box(c, this.x + 8, this.y + 8, 20, 20, this.a(0xFF171D2B), this.a(0xFF176B82));
       if (this.e > 0.4F) {
          c.drawItem(LOGO, this.x + 10, this.y + 10);
       }
 
-      this.text(c, Text.literal("Skaner rynku").formatted(Formatting.BOLD).asOrderedText(), this.x + 34, this.y + 9, -1512205);
+      this.text(c, Text.literal("Skaner rynku").formatted(Formatting.BOLD).asOrderedText(), this.x + 34, this.y + 9, 0xFFF2F5FF);
       String pod = this.grupy.size() + " przedmiotów · " + Skaner.ile() + " ofert w bazie" + (Skaner.nowe() > 0 ? " · +" + Skaner.nowe() + " nowych" : "");
       int cx = this.x + this.pw - 26;
       int cy = this.y + 10;
       boolean ch = in(mx, my, cx, cy, 16, 16);
-      Draw.box(c, cx, cy, 16, 16, this.a(ch ? Draw.mix(-15986924, -1090725, 0.25F) : -15986924), this.a(ch ? -1090725 : -14275269));
-      this.text(c, "×", cx + (16 - tr.getWidth("×")) / 2 + 1, cy + 4, ch ? -1090725 : -7629657);
+      Draw.box(c, cx, cy, 16, 16, this.a(ch ? Draw.mix(0xFF171D2B, -1090725, 0.25F) : 0xFF171D2B), this.a(ch ? -1090725 : 0xFF35435B));
+      this.text(c, "×", cx + (16 - tr.getWidth("×")) / 2 + 1, cy + 4, ch ? -1090725 : 0xFF9BA8C0);
       this.hots.add(new BazaScreen.Hot(cx, cy, 16, 16, this::close));
       boolean on = Klikacz.dziala();
       String st = "Klikacz";
       int stw = tr.getWidth(st) + 22;
       int stx = cx - 6 - stw;
-      Draw.box(c, stx, cy, stw, 16, this.a(on ? Draw.mix(-15986924, -13643391, 0.12F) : -15986924), this.a(on ? -14910899 : -14275269));
+      Draw.box(c, stx, cy, stw, 16, this.a(on ? Draw.mix(0xFF171D2B, 0xFF35D9E8, 0.12F) : 0xFF171D2B), this.a(on ? 0xFF176B82 : 0xFF35435B));
       float puls = (float)(Math.sin(teraz / 200.0) * 0.5 + 0.5);
-      this.text(c, "●", stx + 6, cy + 4, on ? Draw.mix(-14910899, -13643391, puls) : -10919566);
-      this.text(c, st, stx + 16, cy + 4, on ? -1512205 : -7629657);
+      this.text(c, "●", stx + 6, cy + 4, on ? Draw.mix(0xFF176B82, 0xFF35D9E8, puls) : 0xFF65738D);
+      this.text(c, st, stx + 16, cy + 4, on ? 0xFFF2F5FF : 0xFF9BA8C0);
       String[] zak = new String[]{"Przedmioty", "Snajper " + Snajper.cele().size(), "Zakupy " + Zakupy.wszystkie().size(), "Opcje"};
       int[] zx = new int[4];
       int[] zw = new int[4];
@@ -848,16 +867,16 @@ public class BazaScreen extends Screen {
 
       this.zakladkaX = this.lerp(this.zakladkaX, zx[zakladka] - this.x, 18.0F);
       this.zakladkaW = this.lerp(this.zakladkaW, zw[zakladka], 18.0F);
-      Draw.box(c, this.x + Math.round(this.zakladkaX), cy, Math.round(this.zakladkaW), 16, this.a(Draw.mix(-15986924, -865972, 0.25F)), this.a(-865972));
+      Draw.box(c, this.x + Math.round(this.zakladkaX), cy, Math.round(this.zakladkaW), 16, this.a(Draw.mix(0xFF171D2B, 0xFF9B7BFF, 0.25F)), this.a(0xFF9B7BFF));
 
       for (int ix = 0; ix < 4; ix++) {
          boolean hz = in(mx, my, zx[ix], cy, zw[ix], 16) && zakladka != ix;
          if (hz) {
-            Draw.rect(c, zx[ix], cy, zw[ix], 16, this.a(-12892839));
+            Draw.rect(c, zx[ix], cy, zw[ix], 16, this.a(0xFF536A8C));
          }
 
          float pokr = clamp(1.0F - Math.abs(zx[ix] - this.x - this.zakladkaX) / zw[ix]);
-         this.text(c, zak[ix], zx[ix] + 7, cy + 4, Draw.mix(hz ? -1512205 : -7629657, Draw.lighten(-865972), pokr));
+         this.text(c, zak[ix], zx[ix] + 7, cy + 4, Draw.mix(hz ? 0xFFF2F5FF : 0xFF9BA8C0, Draw.lighten(0xFF9B7BFF), pokr));
          int nr = ix;
          this.hots.add(new BazaScreen.Hot(zx[ix], cy, zw[ix], 16, () -> {
             if (zakladka != nr) {
@@ -869,7 +888,7 @@ public class BazaScreen extends Screen {
          }));
       }
 
-      this.text(c, Draw.trim(tr, pod, zx[0] - this.x - 40), this.x + 34, this.y + 21, -7629657);
+      this.text(c, Draw.trim(tr, pod, zx[0] - this.x - 40), this.x + 34, this.y + 21, 0xFF9BA8C0);
       if (zakladka != 3) {
          this.pasekSzukania(c, mx, my);
          this.chipy(c, mx, my);
@@ -903,25 +922,25 @@ public class BazaScreen extends Screen {
 
    private void przelacznik(DrawContext c, int mx, int my, int tx, int tyy, int w, String napis, boolean wl, Runnable akcja) {
       boolean h = in(mx, my, tx, tyy, w, 16);
-      Draw.box(c, tx, tyy, w, 17, this.a(wl ? Draw.mix(-15986924, -13643391, h ? 0.34F : 0.24F) : (h ? -15196630 : -15986924)), this.a(wl ? -13643391 : -14275269));
-      this.text(c, napis, tx + (w - this.textRenderer.getWidth(napis)) / 2, tyy + 4, wl ? -1512205 : -7629657);
+      Draw.box(c, tx, tyy, w, 16, this.a(wl ? Draw.mix(0xFF171D2B, 0xFF35D9E8, h ? 0.3F : 0.18F) : (h ? -15196630 : 0xFF171D2B)), this.a(wl ? 0xFF35D9E8 : 0xFF35435B));
+      this.text(c, napis, tx + (w - this.textRenderer.getWidth(napis)) / 2, tyy + 4, wl ? 0xFFF2F5FF : 0xFF9BA8C0);
       this.hots.add(new BazaScreen.Hot(tx, tyy, w, 16, akcja));
    }
 
    private void poleLiczby(DrawContext c, int tx, int tyy, int w, String klucz, long wartosc, String puste, boolean klikalne) {
       boolean f = this.pole.equals(klucz);
-      Draw.box(c, tx, tyy, w, 16, this.a(-16250354), this.a(f ? -865972 : -14275269));
+      Draw.box(c, tx, tyy, w, 16, this.a(0xFF0D111B), this.a(f ? 0xFF9B7BFF : 0xFF35435B));
       String s = wartosc > 0 ? Long.toString(wartosc) : (f ? "" : puste);
-      this.text(c, s + (f ? "_" : ""), tx + 5, tyy + 4, wartosc > 0 ? -1512205 : -10919566);
+      this.text(c, s + (f ? "_" : ""), tx + 5, tyy + 4, wartosc > 0 ? 0xFFF2F5FF : 0xFF65738D);
       if (klikalne) {
          this.hots.add(new BazaScreen.Hot(tx, tyy, w, 16, () -> this.pole = klucz));
       }
    }
 
    private void kafelek(DrawContext c, int tx, int w, String tytul, String wartosc, int kolor) {
-      Draw.box(c, tx, this.ty, w, 32, this.a(-15657959), this.a(Draw.mix(-14275269, kolor, 0.42F)));
-      c.fill(tx + 1, this.ty + 1, tx + 3, this.ty + 31, this.a(kolor));
-      this.text(c, tytul, tx + 9, this.ty + 5, -7629657);
+      Draw.box(c, tx, this.ty, w, 30, this.a(0xFF171D2B), this.a(0xFF35435B));
+      c.fill(tx + 1, this.ty + 1, tx + 3, this.ty + 29, this.a(kolor));
+      this.text(c, tytul, tx + 9, this.ty + 5, 0xFF9BA8C0);
       this.text(c, wartosc, tx + 9, this.ty + 17, kolor);
    }
 
@@ -929,26 +948,29 @@ public class BazaScreen extends Screen {
       int ox = this.x + 8;
       int ow = this.pw - 16;
       int kw = (ow - 12) / 3;
+      Draw.box(c, ox - 2, this.ty - 2, ow + 4, this.bb - this.ty + 2, this.a(Theme.PANEL_SOLID), this.a(Theme.OUTLINE));
       double saldo = pl.rynekklikacz.Saldo.stan();
       long wydane = Zakupy.wszystkie().stream().mapToLong(z -> z.cena).sum();
       double zarobione = pl.rynekklikacz.Sprzedaze.wszystkie().stream().mapToDouble(s -> s.kwota).sum();
-      this.kafelek(c, ox, kw, "Stan konta", saldo < 0 ? "?" : "$" + Math.round(saldo), -865972);
+      this.kafelek(c, ox, kw, "Stan konta", saldo < 0 ? "?" : "$" + Math.round(saldo), 0xFF9B7BFF);
       this.kafelek(c, ox + kw + 6, kw, "Kupiono: " + Zakupy.wszystkie().size(), "$" + wydane, -1090725);
-      this.kafelek(c, ox + (kw + 6) * 2, kw, "Sprzedano: " + pl.rynekklikacz.Sprzedaze.wszystkie().size(), "$" + Math.round(zarobione), -13643391);
-      int py2 = this.ty + 42;
+      this.kafelek(c, ox + (kw + 6) * 2, kw, "Sprzedano: " + pl.rynekklikacz.Sprzedaze.wszystkie().size(), "$" + Math.round(zarobione), 0xFF35D9E8);
+      int py2 = this.ty + 36;
       this.przelacznik(c, mx, my, ox, py2, kw, "Anty-AFK", pl.rynekklikacz.Reguly.antyAfk(),
          () -> pl.rynekklikacz.Reguly.antyAfk(!pl.rynekklikacz.Reguly.antyAfk()));
       this.przelacznik(c, mx, my, ox + kw + 6, py2, kw, "Auto-wystawianie", Ustawienia.autoWystaw(), () -> Ustawienia.autoWystaw(!Ustawienia.autoWystaw()));
       this.przelacznik(c, mx, my, ox + (kw + 6) * 2, py2, kw, "Powrót na rynek", Ustawienia.autoPowrot(), () -> Ustawienia.autoPowrot(!Ustawienia.autoPowrot()));
       py2 += 20;
       int wyst = pl.rynekklikacz.Limit.wystawione();
-      this.przelacznik(c, mx, my, ox, py2, kw, "Ranga: " + pl.rynekklikacz.Limit.nazwaRangi() + "  ›", false, () -> pl.rynekklikacz.Limit.nastepnaRanga());
+      this.przelacznik(c, mx, my, ox, py2, kw, "Ranga: " + pl.rynekklikacz.Limit.nazwaRangi() + "  ›", false, () -> {
+         pl.rynekklikacz.Limit.nastepnaRanga();
+      });
       this.przelacznik(c, mx, my, ox + kw + 6, py2, kw, "Wystawione: " + wyst + "/" + pl.rynekklikacz.Limit.max(), pl.rynekklikacz.Limit.pelny(), () -> {});
       this.przelacznik(c, mx, my, ox + (kw + 6) * 2, py2, kw, "Zwolnij miejsce (−1)", false, () -> pl.rynekklikacz.Limit.zwolnij());
       int cenaX = ox + ow - 188;
-      this.text(c, "Cel snajpera", ox + 4, py2 + 24, -7629657);
-      this.text(c, "Maks. cena/szt.", cenaX, py2 + 24, -7629657);
-      this.text(c, "Ilość", cenaX + 86, py2 + 24, -7629657);
+      this.text(c, "Cel snajpera", ox + 4, py2 + 24, 0xFF9BA8C0);
+      this.text(c, "Maks. cena/szt.", cenaX, py2 + 24, 0xFF9BA8C0);
+      this.text(c, "Ilość", cenaX + 86, py2 + 24, 0xFF9BA8C0);
       int top = py2 + 36;
       int y = top - Math.round(this.opcjeScroll);
       c.enableScissor(ox, top, ox + ow, this.bb);
@@ -957,10 +979,24 @@ public class BazaScreen extends Screen {
             boolean widac = y >= top && y + 19 <= this.bb;
             pl.rynekklikacz.Reguly.Regula r = pl.rynekklikacz.Reguly.get(g);
             String[] cz = g.split("#");
-            Draw.box(c, ox, y, ow, 22, this.a(in(mx, my, ox, y, ow, 22) ? -15196630 : -15986924), this.a(-14275269));
-            c.drawItem(new net.minecraft.item.ItemStack(net.minecraft.registry.Registries.ITEM.get(net.minecraft.util.Identifier.of(cz[0]))), ox + 4, y + 3);
-            String nazwa = cz.length > 1 ? cz[1] + (cz.length > 2 ? " · " + cz[2].replace("|", ", ") : "") : g;
-            this.text(c, Draw.trim(this.textRenderer, nazwa, cenaX - ox - 32), ox + 25, y + 7, -1512205);
+            Draw.box(c, ox, y, ow, 22, this.a(in(mx, my, ox, y, ow, 22) ? Theme.ROW_HOVER : Theme.SUB), this.a(Theme.OUTLINE));
+            Wpis wpis = null;
+            for (Wpis kandydat : Skaner.wszystkie()) {
+               if (g.equals(kandydat.grupa())) {
+                  wpis = kandydat;
+                  break;
+               }
+            }
+            ItemStack przedmiot = wpis != null
+               ? wpis.stack()
+               : new ItemStack(net.minecraft.registry.Registries.ITEM.get(net.minecraft.util.Identifier.of(cz[0])));
+            c.drawItem(przedmiot, ox + 4, y + 3);
+            c.drawStackOverlay(this.textRenderer, przedmiot, ox + 4, y + 3, "");
+            if (in(mx, my, ox + 2, y + 1, 22, 22)) {
+               this.tooltip = przedmiot;
+            }
+            String nazwa = przedmiot.getFormattedName().getString();
+            this.text(c, Draw.trim(this.textRenderer, nazwa, cenaX - ox - 32), ox + 25, y + 7, Theme.TEXT);
             this.poleLiczby(c, cenaX, y + 3, 80, "c" + g, r.cena, "auto %", widac);
             int max = pl.rynekklikacz.Reguly.maxStack(g);
             if (max > 1) {
@@ -976,7 +1012,7 @@ public class BazaScreen extends Screen {
          y += 25;
       }
       if (Snajper.cele().isEmpty()) {
-         this.text(c, "Brak celów. Dodaj je w zakładce Przedmioty.", ox + 4, top + 6, -10919566);
+         this.text(c, "Brak celów. Dodaj je w zakładce Przedmioty.", ox + 4, top + 6, 0xFF65738D);
       }
       c.disableScissor();
       this.opcjeMax = Math.max(0, Snajper.cele().size() * 25 - (this.bb - top));
@@ -1000,11 +1036,11 @@ public class BazaScreen extends Screen {
    private void pasekSzukania(DrawContext c, int mx, int my) {
       this.fokus = this.lerp(this.fokus, this.szukaj.isFocused() ? 1.0F : 0.0F, 14.0F);
       boolean h = in(mx, my, this.sx, this.ty, this.sw, 20);
-      int obrys = Draw.mix(h ? -12892839 : -14275269, -13643391, this.fokus);
-      Draw.box(c, this.sx, this.ty, this.sw, 20, this.a(-16250354), this.a(obrys));
-      int ik = Draw.mix(-10919566, -13643391, this.fokus);
+      int obrys = Draw.mix(h ? 0xFF536A8C : 0xFF35435B, 0xFF35D9E8, this.fokus);
+      Draw.box(c, this.sx, this.ty, this.sw, 20, this.a(0xFF0D111B), this.a(obrys));
+      int ik = Draw.mix(0xFF65738D, 0xFF35D9E8, this.fokus);
       Draw.rect(c, this.sx + 6, this.ty + 5, 7, 7, this.a(ik));
-      c.fill(this.sx + 7, this.ty + 6, this.sx + 12, this.ty + 11, this.a(-16250354));
+      c.fill(this.sx + 7, this.ty + 6, this.sx + 12, this.ty + 11, this.a(0xFF0D111B));
       c.fill(this.sx + 12, this.ty + 11, this.sx + 13, this.ty + 12, this.a(ik));
       c.fill(this.sx + 13, this.ty + 12, this.sx + 14, this.ty + 13, this.a(ik));
       c.fill(this.sx + 14, this.ty + 13, this.sx + 15, this.ty + 14, this.a(ik));
@@ -1012,7 +1048,7 @@ public class BazaScreen extends Screen {
       if (!szukane.isEmpty()) {
          int kx = this.sx + this.sw - 15;
          boolean kh = in(mx, my, kx, this.ty + 4, 12, 12);
-         this.text(c, "×", kx + 3, this.ty + 6, kh ? -1090725 : -10919566);
+         this.text(c, "×", kx + 3, this.ty + 6, kh ? -1090725 : 0xFF65738D);
          this.hots.add(new BazaScreen.Hot(kx, this.ty + 4, 12, 12, () -> this.szukaj.setText("")));
       }
    }
@@ -1039,7 +1075,7 @@ public class BazaScreen extends Screen {
 
       for (int i = 0; i < SORTY.length; i++) {
          boolean h = in(mx, my, xs[i], this.ty, ws[i], 20);
-         Draw.box(c, xs[i], this.ty, ws[i], 20, this.a(h ? -15196630 : -15986924), this.a(h ? -12892839 : -14275269));
+         Draw.box(c, xs[i], this.ty, ws[i], 20, this.a(h ? -15196630 : 0xFF171D2B), this.a(h ? 0xFF536A8C : 0xFF35435B));
          int nr = i;
          this.hots.add(new BazaScreen.Hot(xs[i], this.ty, ws[i], 20, () -> {
             sort = nr;
@@ -1047,35 +1083,35 @@ public class BazaScreen extends Screen {
          }));
       }
 
-      Draw.box(c, this.x + Math.round(this.chipX), this.ty, Math.round(this.chipW), 20, this.a(-13643391), this.a(-13643391));
+      Draw.box(c, this.x + Math.round(this.chipX), this.ty, Math.round(this.chipW), 20, this.a(0xFF35D9E8), this.a(0xFF35D9E8));
 
       for (int i = 0; i < SORTY.length; i++) {
          float pokrycie = clamp(1.0F - Math.abs(xs[i] - this.x - this.chipX) / ws[i]);
-         this.text(c, SORTY[i], xs[i] + 7, this.ty + 6, Draw.mix(-7629657, -16379124, pokrycie));
+         this.text(c, SORTY[i], xs[i] + 7, this.ty + 6, Draw.mix(0xFF9BA8C0, -16379124, pokrycie));
       }
    }
 
    private void naglowekGrupy(DrawContext c, int mx, int my) {
       TextRenderer tr = this.textRenderer;
       int hy = this.by + 1;
-      c.fill(this.lx + 1, hy, this.lx + this.lw - 1, hy + 22 - 1, this.a(-15591904));
-      c.fill(this.lx + 1, hy + 22 - 1, this.lx + this.lw - 1, hy + 22, this.a(-14275269));
+      c.fill(this.lx + 1, hy, this.lx + this.lw - 1, hy + 22 - 1, this.a(0xFF151B2A));
+      c.fill(this.lx + 1, hy + 22 - 1, this.lx + this.lw - 1, hy + 22, this.a(0xFF35435B));
       String w = "‹ Wróć";
       int ww = tr.getWidth(w) + 12;
       boolean h = in(mx, my, this.lx + 4, hy + 3, ww, 15);
-      Draw.box(c, this.lx + 4, hy + 3, ww, 15, this.a(h ? Draw.mix(-15986924, -13643391, 0.2F) : -15986924), this.a(h ? -13643391 : -14275269));
-      this.text(c, w, this.lx + 10, hy + 7, h ? -13643391 : -7629657);
+      Draw.box(c, this.lx + 4, hy + 3, ww, 15, this.a(h ? Draw.mix(0xFF171D2B, 0xFF35D9E8, 0.2F) : 0xFF171D2B), this.a(h ? 0xFF35D9E8 : 0xFF35435B));
+      this.text(c, w, this.lx + 10, hy + 7, h ? 0xFF35D9E8 : 0xFF9BA8C0);
       this.hots.add(new BazaScreen.Hot(this.lx + 4, hy + 3, ww, 15, this::wyjdz));
       int cx = this.lx + ww + 8;
 
       for (int p = -1; p < 3; p++) {
          String l = p < 0 ? "Wszystkie " + this.otwarta.oferty.size() : Analiza.NAZWY[p] + " " + this.otwarta.a.ile[p];
          int cw = tr.getWidth(l) + 10;
-         int kol = p < 0 ? -13643391 : POZIOMY[p];
+         int kol = p < 0 ? 0xFF35D9E8 : POZIOMY[p];
          boolean wl = this.filtr == p;
          boolean ch = in(mx, my, cx, hy + 3, cw, 15);
-         Draw.box(c, cx, hy + 3, cw, 15, this.a(wl ? Draw.mix(-15986924, kol, 0.3F) : (ch ? -15196630 : -15986924)), this.a(!wl && !ch ? -14275269 : kol));
-         this.text(c, l, cx + 5, hy + 7, wl ? Draw.lighten(kol) : Draw.mix(-7629657, kol, 0.5F));
+         Draw.box(c, cx, hy + 3, cw, 15, this.a(wl ? Draw.mix(0xFF171D2B, kol, 0.3F) : (ch ? -15196630 : 0xFF171D2B)), this.a(!wl && !ch ? 0xFF35435B : kol));
+         this.text(c, l, cx + 5, hy + 7, wl ? Draw.lighten(kol) : Draw.mix(0xFF9BA8C0, kol, 0.5F));
          int nr = p;
          this.hots.add(new BazaScreen.Hot(cx, hy + 3, cw, 15, () -> this.filtruj(nr)));
          cx += cw + 3;
@@ -1085,14 +1121,14 @@ public class BazaScreen extends Screen {
          String info = "rynek " + krotkoD(this.otwarta.a.rynkowa);
          int iw = tr.getWidth(info);
          if (cx + 6 + iw < this.lx + this.lw - 8) {
-            this.text(c, info, this.lx + this.lw - 8 - iw, hy + 7, -865972);
+            this.text(c, info, this.lx + this.lw - 8 - iw, hy + 7, 0xFF9B7BFF);
          }
       }
    }
 
    private void lista(DrawContext c, int mx, int my) {
       TextRenderer tr = this.textRenderer;
-      Draw.box(c, this.lx, this.by, this.lw, this.bb - this.by, this.a(-15986924), this.a(-14275269));
+      Draw.box(c, this.lx, this.by, this.lw, this.bb - this.by, this.a(0xFF171D2B), this.a(0xFF35435B));
       int top = this.by;
       if (this.otwarta != null) {
          this.naglowekGrupy(c, mx, my);
@@ -1108,9 +1144,9 @@ public class BazaScreen extends Screen {
       if (n == 0) {
          String a1 = Skaner.ile() == 0 ? "Baza jest pusta" : "Nic nie pasuje";
          String a2 = Skaner.ile() == 0 ? "Otwórz rynek, a mod sam zeskanuje przedmioty" : "Spróbuj innego słowa";
-         this.text(c, a1, this.lx + (this.lw - tr.getWidth(a1)) / 2, top + lh / 2 - 10, -7629657);
+         this.text(c, a1, this.lx + (this.lw - tr.getWidth(a1)) / 2, top + lh / 2 - 10, 0xFF9BA8C0);
          String p2 = Draw.trim(tr, a2, this.lw - 12);
-         this.text(c, p2, this.lx + (this.lw - tr.getWidth(p2)) / 2, top + lh / 2 + 2, -10919566);
+         this.text(c, p2, this.lx + (this.lw - tr.getWidth(p2)) / 2, top + lh / 2 + 2, 0xFF65738D);
       } else {
          this.warstwa = this.przejscie;
          int przes = Math.round((1.0F - this.przejscie) * 16.0F * this.kierunek);
@@ -1137,13 +1173,13 @@ public class BazaScreen extends Screen {
             }
 
             boolean wyb = i == idx;
-            int tlo = wyb ? -15063754 : Draw.mix(-15986924, -15196630, hv);
+            int tlo = wyb ? -15063754 : Draw.mix(0xFF171D2B, -15196630, hv);
             c.fill(this.lx + 2, ry, this.lx + this.lw - 2, ry + 24 - 1, this.a(tlo));
             c.fill(this.lx + 6, ry + 24 - 1, this.lx + this.lw - 6, ry + 24, this.a(285212671));
             int ix = this.lx + 6 + Math.round(hv * 2.0F) + przes;
             Wpis w = o instanceof BazaScreen.Grupa g ? g.wzor : (Wpis)o;
             ItemStack st = w.stack();
-            Draw.box(c, ix, ry + 2, 20, 20, this.a(-16250354), this.a(wyb ? -14910899 : -14275269));
+            Draw.box(c, ix, ry + 2, 20, 20, this.a(0xFF0D111B), this.a(wyb ? 0xFF176B82 : 0xFF35435B));
             if (this.e > 0.4F && this.przejscie > 0.3F) {
                c.drawItem(st, ix + 2, ry + 4);
                if (o instanceof BazaScreen.Grupa) {
@@ -1168,7 +1204,7 @@ public class BazaScreen extends Screen {
 
          if (idx >= 0) {
             int py0 = top + 2 + Math.round(this.pasek - this.scroll);
-            c.fill(this.lx + 2, py0 + 3, this.lx + 4, py0 + 24 - 4, this.a(-13643391));
+            c.fill(this.lx + 2, py0 + 3, this.lx + 4, py0 + 24 - 4, this.a(0xFF35D9E8));
          }
 
          c.disableScissor();
@@ -1177,7 +1213,7 @@ public class BazaScreen extends Screen {
             int th = Math.max(18, lh * lh / tresc);
             int tyy = top + Math.round((lh - th) * (this.scroll / max));
             c.fill(this.lx + this.lw - 4, top + 2, this.lx + this.lw - 2, this.bb - 2, this.a(352321535));
-            c.fill(this.lx + this.lw - 4, tyy + 2, this.lx + this.lw - 2, tyy + th - 2, this.a(wLiscie ? -7629657 : -12892839));
+            c.fill(this.lx + this.lw - 4, tyy + 2, this.lx + this.lw - 2, tyy + th - 2, this.a(wLiscie ? 0xFF9BA8C0 : 0xFF536A8C));
          }
       }
    }
@@ -1192,7 +1228,7 @@ public class BazaScreen extends Screen {
       int pw1 = Math.max(tr.getWidth(gora), tr.getWidth(dol)) + 10;
       int nw = prawa - pw1 - 8 - nx;
       Wpis w = g.wzor;
-      this.text(c, this.przytnij(w.stack().getFormattedName(), nw), nx, ry + 4, -1512205);
+      this.text(c, this.przytnij(w.stack().getFormattedName(), nw), nx, ry + 4, 0xFFF2F5FF);
       String drugi;
       int kol;
       if (!w.enchanty.isEmpty()) {
@@ -1200,13 +1236,13 @@ public class BazaScreen extends Screen {
          kol = -4875009;
       } else {
          drugi = g.oferty.size() + (g.oferty.size() == 1 ? " oferta" : (g.oferty.size() < 5 ? " oferty" : " ofert")) + " · " + temu(g.ostatni);
-         kol = -10919566;
+         kol = 0xFF65738D;
       }
 
       this.text(c, Draw.trim(tr, drugi, nw), nx, ry + 14, kol);
-      this.text(c, gora, prawa - 10 - tr.getWidth(gora), ry + 4, an.rynkowa > 0.0 ? -865972 : -10919566);
-      this.text(c, dol, prawa - 10 - tr.getWidth(dol), ry + 14, okazja ? POZIOMY[0] : -10919566);
-      this.text(c, "›", prawa - 4 + strzalka - 2, ry + 9, Draw.mix(-10919566, -13643391, hv));
+      this.text(c, gora, prawa - 10 - tr.getWidth(gora), ry + 4, an.rynkowa > 0.0 ? 0xFF9B7BFF : 0xFF65738D);
+      this.text(c, dol, prawa - 10 - tr.getWidth(dol), ry + 14, okazja ? POZIOMY[0] : 0xFF65738D);
+      this.text(c, "›", prawa - 4 + strzalka - 2, ry + 9, Draw.mix(0xFF65738D, 0xFF35D9E8, hv));
    }
 
    private void wierszOferty(DrawContext c, Wpis w, int nx, int ry, int prawa) {
@@ -1215,24 +1251,24 @@ public class BazaScreen extends Screen {
       boolean aktywna = w.aktywna(System.currentTimeMillis());
       String gora = w.cena >= 0L ? cenaD(w.zaSztukeD()) + (w.ilosc > 1 ? " / szt." : "") : "brak ceny";
       String dol = aktywna ? temu(w.ostatni) : "wygasła";
-      this.text(c, gora, nx, ry + 4, w.cena < 0L ? -10919566 : (aktywna ? -865972 : Draw.mix(-865972, -15986924, 0.5F)));
+      this.text(c, gora, nx, ry + 4, w.cena < 0L ? 0xFF65738D : (aktywna ? 0xFF9B7BFF : Draw.mix(0xFF9B7BFF, 0xFF171D2B, 0.5F)));
       if (w.cena >= 0L) {
          int p = an.poziom(w.zaSztukeD());
          String znak = Analiza.NAZWY[p].toUpperCase(Locale.ROOT);
          int bx = nx + tr.getWidth(gora) + 5;
          int bw = tr.getWidth(znak) + 6;
-         int kol = aktywna ? POZIOMY[p] : -12892839;
-         Draw.box(c, bx, ry + 3, bw, 10, this.a(Draw.mix(-15986924, kol, 0.25F)), this.a(kol));
+         int kol = aktywna ? POZIOMY[p] : 0xFF536A8C;
+         Draw.box(c, bx, ry + 3, bw, 10, this.a(Draw.mix(0xFF171D2B, kol, 0.25F)), this.a(kol));
          this.text(c, znak, bx + 3, ry + 4, Draw.lighten(kol));
          double zysk = an.zysk(w.zaSztukeD()) * w.ilosc;
          String prawy = p == 0 ? "zysk +" + krotkoD(zysk) : roznica(w.zaSztukeD(), an.rynkowa);
          int kp = p == 0 ? POZIOMY[0] : kolorRoznicy(prawy);
          if (!prawy.isEmpty()) {
-            this.text(c, prawy, prawa - tr.getWidth(prawy), ry + 4, aktywna ? kp : -10919566);
+            this.text(c, prawy, prawa - tr.getWidth(prawy), ry + 4, aktywna ? kp : 0xFF65738D);
          }
       }
 
-      this.text(c, dol, prawa - tr.getWidth(dol), ry + 14, aktywna ? -10919566 : Draw.mix(-8769997, -1090725, 0.4F));
+      this.text(c, dol, prawa - tr.getWidth(dol), ry + 14, aktywna ? 0xFF65738D : Draw.mix(-8769997, -1090725, 0.4F));
       String opisLinia = "";
 
       for (String l : w.lore) {
@@ -1259,13 +1295,13 @@ public class BazaScreen extends Screen {
          Draw.trim(tr, enchanty ? String.join(", ", w.enchanty) : opisLinia, prawa - tr.getWidth(dol) - 8 - nx),
          nx,
          ry + 14,
-         enchanty ? -4875009 : -7629657
+         enchanty ? -4875009 : 0xFF9BA8C0
       );
    }
 
    private void ikonaDuza(DrawContext c, Wpis w, boolean ilosc, int mx, int my) {
       ItemStack st = w.stack();
-      Draw.box(c, this.dx + 8, this.by + 8, 38, 38, this.a(-16250354), this.a(-14910899));
+      Draw.box(c, this.dx + 8, this.by + 8, 38, 38, this.a(0xFF0D111B), this.a(0xFF176B82));
       if (this.e > 0.4F && this.przejscie > 0.3F) {
          c.getMatrices().push();
          c.getMatrices().translate(this.dx + 11, this.by + 11, 0.0F);
@@ -1276,7 +1312,7 @@ public class BazaScreen extends Screen {
             String il = "×" + w.ilosc;
             c.getMatrices().push();
             c.getMatrices().translate(0.0F, 0.0F, 300.0F);
-            this.text(c, il, this.dx + 44 - this.textRenderer.getWidth(il), this.by + 36, -1512205);
+            this.text(c, il, this.dx + 44 - this.textRenderer.getWidth(il), this.by + 36, 0xFFF2F5FF);
             c.getMatrices().pop();
          }
       }
@@ -1288,20 +1324,20 @@ public class BazaScreen extends Screen {
       List<OrderedText> nazwa = this.textRenderer.wrapLines(st.getFormattedName(), this.dw - 60);
 
       for (int i = 0; i < Math.min(3, nazwa.size()); i++) {
-         this.text(c, nazwa.get(i), this.dx + 52, this.by + 9 + i * 10, -1512205);
+         this.text(c, nazwa.get(i), this.dx + 52, this.by + 9 + i * 10, 0xFFF2F5FF);
       }
 
-      this.text(c, Draw.trim(this.textRenderer, w.id, this.dw - 60), this.dx + 52, this.by + 9 + Math.min(3, nazwa.size()) * 10, -10919566);
+      this.text(c, Draw.trim(this.textRenderer, w.id, this.dw - 60), this.dx + 52, this.by + 9 + Math.min(3, nazwa.size()) * 10, 0xFF65738D);
    }
 
    private void szczegolyGrupy(DrawContext c, int mx, int my) {
       TextRenderer tr = this.textRenderer;
       int dh = this.bb - this.by;
-      Draw.box(c, this.dx, this.by, this.dw, dh, this.a(-15657959), this.a(-14275269));
+      Draw.box(c, this.dx, this.by, this.dw, dh, this.a(0xFF111522), this.a(0xFF35435B));
       BazaScreen.Grupa g = this.wybranaGrupa;
       if (g == null) {
          String s = "Wybierz przedmiot";
-         this.text(c, s, this.dx + (this.dw - tr.getWidth(s)) / 2, this.by + dh / 2 - 4, -10919566);
+         this.text(c, s, this.dx + (this.dw - tr.getWidth(s)) / 2, this.by + dh / 2 - 4, 0xFF65738D);
       } else {
          Analiza an = g.a;
          this.ikonaDuza(c, g.wzor, false, mx, my);
@@ -1314,10 +1350,10 @@ public class BazaScreen extends Screen {
             this.by + 34,
             14,
             14,
-            this.a(chce ? Draw.mix(-15986924, -865972, 0.35F) : (hg ? -15196630 : -15986924)),
-            this.a(!chce && !hg ? -14275269 : -865972)
+            this.a(chce ? Draw.mix(0xFF171D2B, 0xFF9B7BFF, 0.35F) : (hg ? -15196630 : 0xFF171D2B)),
+            this.a(!chce && !hg ? 0xFF35435B : 0xFF9B7BFF)
          );
-         this.text(c, chce ? "★" : "☆", gx + 3, this.by + 37, chce ? -865972 : (hg ? -865972 : -10919566));
+         this.text(c, chce ? "★" : "☆", gx + 3, this.by + 37, chce ? 0xFF9B7BFF : (hg ? 0xFF9B7BFF : 0xFF65738D));
          this.hots.add(new BazaScreen.Hot(gx, this.by + 34, 14, 14, () -> Snajper.przelacz(g.klucz)));
          int sy = this.by + 52;
          int kw = (this.dw - 16 - 6) / 3;
@@ -1326,7 +1362,7 @@ public class BazaScreen extends Screen {
             int kx = this.dx + 8 + p * (kw + 3);
             boolean h = in(mx, my, kx, sy, kw, 40) && an.ile[p] > 0;
             int kol = POZIOMY[p];
-            Draw.box(c, kx, sy, kw, 40, this.a(Draw.mix(-15986924, kol, h ? 0.3F : 0.12F)), this.a(h ? kol : Draw.mix(-14275269, kol, 0.5F)));
+            Draw.box(c, kx, sy, kw, 40, this.a(Draw.mix(0xFF171D2B, kol, h ? 0.3F : 0.12F)), this.a(h ? kol : Draw.mix(0xFF35435B, kol, 0.5F)));
             this.text(c, Analiza.NAZWY[p], kx + 4, sy + 4, Draw.lighten(kol));
             String v;
             if (an.rynkowa <= 0.0) {
@@ -1339,9 +1375,9 @@ public class BazaScreen extends Screen {
                v = ">" + krotkoD(an.progOver);
             }
 
-            this.text(c, Draw.trim(tr, v, kw - 8), kx + 4, sy + 16, an.rynkowa > 0.0 ? -1512205 : -10919566);
+            this.text(c, Draw.trim(tr, v, kw - 8), kx + 4, sy + 16, an.rynkowa > 0.0 ? 0xFFF2F5FF : 0xFF65738D);
             String il = an.ile[p] + "×";
-            this.text(c, Draw.trim(tr, il, kw - 6), kx + 4, sy + 28, an.ile[p] > 0 && p == 0 ? kol : -10919566);
+            this.text(c, Draw.trim(tr, il, kw - 6), kx + 4, sy + 28, an.ile[p] > 0 && p == 0 ? kol : 0xFF65738D);
             if (an.ile[p] > 0) {
                int nr = p;
                this.hots.add(new BazaScreen.Hot(kx, sy, kw, 40, () -> this.wejdz(g, nr)));
@@ -1350,10 +1386,10 @@ public class BazaScreen extends Screen {
 
          sy += 45;
          if (an.rynkowa <= 0.0) {
-            sy = this.wiersz(c, "Cena", "brak w lore", -10919566, sy);
+            sy = this.wiersz(c, "Cena", "brak w lore", 0xFF65738D, sy);
          } else {
             sy = this.wiersz(c, "Cena rynku", cenaD(an.rynkowa), POZIOMY[1], sy);
-            sy = this.wiersz(c, "Średnia Mid", cenaD(an.sredniaMid), -1512205, sy);
+            sy = this.wiersz(c, "Średnia Mid", cenaD(an.sredniaMid), 0xFFF2F5FF, sy);
             if (an.jestLow()) {
                sy = this.wiersz(c, "Low · kupuj do", cenaD(an.progLow), POZIOMY[0], sy);
                sy = this.wiersz(c, "Zysk przy Low", "+" + krotkoD(an.naReke - an.progLow) + " (" + Math.round(an.profit * 100.0) + "%)", POZIOMY[0], sy);
@@ -1361,20 +1397,20 @@ public class BazaScreen extends Screen {
          }
 
          String z = an.zHistorii ? "0 · z historii" : an.aktywnych + " / " + an.wszystkich;
-         sy = this.wiersz(c, "Aktywne oferty", z, an.zHistorii ? -10919566 : -1512205, sy);
+         sy = this.wiersz(c, "Aktywne oferty", z, an.zHistorii ? 0xFF65738D : 0xFFF2F5FF, sy);
          int bw = this.dw - 16;
          int byy = sy + 2;
          boolean hx = in(mx, my, this.dx + 8, byy, bw, 15);
          int bw2 = (bw - 3) / 2;
-         Draw.box(c, this.dx + 8, byy, bw2, 15, this.a(hx && mx < this.dx + 8 + bw2 ? Draw.lighten(-13643391) : -13643391), this.a(-13643391));
+         Draw.box(c, this.dx + 8, byy, bw2, 15, this.a(hx && mx < this.dx + 8 + bw2 ? Draw.lighten(0xFF35D9E8) : 0xFF35D9E8), this.a(0xFF35D9E8));
          String l = "Ceny  ›";
          this.text(c, l, this.dx + 8 + (bw2 - tr.getWidth(l)) / 2, byy + 4, -16379124);
          this.hots.add(new BazaScreen.Hot(this.dx + 8, byy, bw2, 15, () -> this.wejdz(g, -1)));
          int wx2 = this.dx + 8 + bw2 + 3;
          boolean hw = in(mx, my, wx2, byy, bw - bw2 - 3, 15);
-         Draw.box(c, wx2, byy, bw - bw2 - 3, 15, this.a(hw ? Draw.mix(-15986924, -865972, 0.35F) : Draw.mix(-15986924, -865972, 0.18F)), this.a(-865972));
+         Draw.box(c, wx2, byy, bw - bw2 - 3, 15, this.a(hw ? Draw.mix(0xFF171D2B, 0xFF9B7BFF, 0.35F) : Draw.mix(0xFF171D2B, 0xFF9B7BFF, 0.18F)), this.a(0xFF9B7BFF));
          String lw2 = "Wykres  ›";
-         this.text(c, lw2, wx2 + (bw - bw2 - 3 - tr.getWidth(lw2)) / 2, byy + 4, Draw.lighten(-865972));
+         this.text(c, lw2, wx2 + (bw - bw2 - 3 - tr.getWidth(lw2)) / 2, byy + 4, Draw.lighten(0xFF9B7BFF));
          this.hots.add(new BazaScreen.Hot(wx2, byy, bw - bw2 - 3, 15, () -> this.otworzWykres(g)));
          sy = byy + 20;
          long teraz = System.currentTimeMillis();
@@ -1392,15 +1428,15 @@ public class BazaScreen extends Screen {
                boolean akt = w.aktywna(teraz);
                if (w.cena >= 0L) {
                   int p = an.poziom(w.zaSztukeD());
-                  int kolx = akt ? POZIOMY[p] : -10919566;
+                  int kolx = akt ? POZIOMY[p] : 0xFF65738D;
                   c.fill(this.dx + 9, ly + 2, this.dx + 12, ly + 5, this.a(kolx));
                   this.text(c, cenaD(w.zaSztukeD()), this.dx + 16, ly, kolx);
                } else {
-                  this.text(c, "—", this.dx + 16, ly, -10919566);
+                  this.text(c, "—", this.dx + 16, ly, 0xFF65738D);
                }
 
                String t = akt ? temu(w.ostatni) : "wygasła";
-               this.text(c, t, this.dx + this.dw - 9 - tr.getWidth(t), ly, -10919566);
+               this.text(c, t, this.dx + this.dw - 9 - tr.getWidth(t), ly, 0xFF65738D);
             }
          }
 
@@ -1408,7 +1444,7 @@ public class BazaScreen extends Screen {
          if (max > 0.0F) {
             int th = Math.max(12, oh * oh / tresc);
             int tyy = sy + Math.round((oh - th) * (this.detScroll / max));
-            c.fill(this.dx + this.dw - 4, tyy, this.dx + this.dw - 2, tyy + th, this.a(-12892839));
+            c.fill(this.dx + this.dw - 4, tyy, this.dx + this.dw - 2, tyy + th, this.a(0xFF536A8C));
          }
       }
    }
@@ -1416,19 +1452,19 @@ public class BazaScreen extends Screen {
    private void szczegolyOferty(DrawContext c, int mx, int my) {
       TextRenderer tr = this.textRenderer;
       int dh = this.bb - this.by;
-      Draw.box(c, this.dx, this.by, this.dw, dh, this.a(-15657959), this.a(-14275269));
+      Draw.box(c, this.dx, this.by, this.dw, dh, this.a(0xFF111522), this.a(0xFF35435B));
       Wpis w = this.wybranaOferta;
       if (w != null) {
          this.ikonaDuza(c, w, true, mx, my);
          int sy = this.by + 54;
          if (w.ilosc > 1) {
-            sy = this.wiersz(c, "Cena za szt.", w.cena >= 0L ? cenaD(w.zaSztukeD()) : "brak w lore", w.cena >= 0L ? -865972 : -10919566, sy);
-            sy = this.wiersz(c, "Ilość", w.ilosc + " szt.", -1512205, sy);
+            sy = this.wiersz(c, "Cena za szt.", w.cena >= 0L ? cenaD(w.zaSztukeD()) : "brak w lore", w.cena >= 0L ? 0xFF9B7BFF : 0xFF65738D, sy);
+            sy = this.wiersz(c, "Ilość", w.ilosc + " szt.", 0xFFF2F5FF, sy);
             if (w.cena >= 0L) {
-               sy = this.wiersz(c, "Za całość", cena(w.cena), -1512205, sy);
+               sy = this.wiersz(c, "Za całość", cena(w.cena), 0xFFF2F5FF, sy);
             }
          } else {
-            sy = this.wiersz(c, "Cena", w.cena >= 0L ? cena(w.cena) : "brak w lore", w.cena >= 0L ? -865972 : -10919566, sy);
+            sy = this.wiersz(c, "Cena", w.cena >= 0L ? cena(w.cena) : "brak w lore", w.cena >= 0L ? 0xFF9B7BFF : 0xFF65738D, sy);
          }
 
          if (w.cena >= 0L) {
@@ -1447,12 +1483,12 @@ public class BazaScreen extends Screen {
 
          long teraz = System.currentTimeMillis();
          if (w.wygasa > 0L) {
-            sy = this.wiersz(c, "Wygasa", w.wygasa > teraz ? "za " + czas(w.wygasa - teraz) : "wygasła", w.wygasa > teraz ? -1512205 : -1090725, sy);
+            sy = this.wiersz(c, "Wygasa", w.wygasa > teraz ? "za " + czas(w.wygasa - teraz) : "wygasła", w.wygasa > teraz ? 0xFFF2F5FF : -1090725, sy);
          }
 
-         sy = this.wiersz(c, "Widziana", w.razy + "×", -1512205, sy);
-         sy = this.wiersz(c, "Ostatnio", temu(w.ostatni), -13643391, sy);
-         c.fill(this.dx + 8, sy + 2, this.dx + this.dw - 8, sy + 3, this.a(-14275269));
+         sy = this.wiersz(c, "Widziana", w.razy + "×", 0xFFF2F5FF, sy);
+         sy = this.wiersz(c, "Ostatnio", temu(w.ostatni), 0xFF35D9E8, sy);
+         c.fill(this.dx + 8, sy + 2, this.dx + this.dw - 8, sy + 3, this.a(0xFF35435B));
          sy += 8;
          if (this.opisDla != w || this.opisSzer != this.dw - 18) {
             this.opisDla = w;
@@ -1473,7 +1509,7 @@ public class BazaScreen extends Screen {
          this.detScrollCel = Math.max(0.0F, Math.min(max, this.detScrollCel));
          this.detScroll = this.lerp(this.detScroll, this.detScrollCel, 16.0F);
          if (this.opis.isEmpty()) {
-            this.text(c, "Brak opisu", this.dx + 9, sy, -10919566);
+            this.text(c, "Brak opisu", this.dx + 9, sy, 0xFF65738D);
          } else {
             c.enableScissor(this.dx + 1, sy - 1, this.dx + this.dw - 1, this.bb - 3);
 
@@ -1488,14 +1524,14 @@ public class BazaScreen extends Screen {
             if (max > 0.0F) {
                int th = Math.max(12, oh * oh / tresc);
                int tyy = sy + Math.round((oh - th) * (this.detScroll / max));
-               c.fill(this.dx + this.dw - 4, tyy, this.dx + this.dw - 2, tyy + th, this.a(-12892839));
+               c.fill(this.dx + this.dw - 4, tyy, this.dx + this.dw - 2, tyy + th, this.a(0xFF536A8C));
             }
          }
       }
    }
 
    private int wiersz(DrawContext c, String etykieta, String wartosc, int kolor, int wy) {
-      this.text(c, etykieta, this.dx + 9, wy, -7629657);
+      this.text(c, etykieta, this.dx + 9, wy, 0xFF9BA8C0);
       String v = Draw.trim(this.textRenderer, wartosc, this.dw - 30 - this.textRenderer.getWidth(etykieta));
       this.text(c, v, this.dx + this.dw - 9 - this.textRenderer.getWidth(v), wy, kolor);
       return wy + 11;
@@ -1504,18 +1540,18 @@ public class BazaScreen extends Screen {
    private void stopka(DrawContext c, int mx, int my) {
       TextRenderer tr = this.textRenderer;
       int fy = this.y + this.ph - 22;
-      c.fill(this.x + 1, fy, this.x + this.pw - 1, fy + 1, this.a(-14275269));
+      c.fill(this.x + 1, fy, this.x + this.pw - 1, fy + 1, this.a(0xFF35435B));
       int pfx = this.x + this.pw - 8 - 100 - 8 - 104;
       String pl = "Profit";
-      this.text(c, pl, pfx, fy + 7, -7629657);
+      this.text(c, pl, pfx, fy + 7, 0xFF9BA8C0);
       int ppx = pfx + tr.getWidth(pl) + 5;
       boolean hm = in(mx, my, ppx, fy + 4, 14, 14);
-      Draw.box(c, ppx, fy + 4, 14, 14, this.a(hm ? -15196630 : -15986924), this.a(hm ? -13643391 : -14275269));
-      this.text(c, "−", ppx + 4, fy + 7, hm ? -13643391 : -7629657);
+      Draw.box(c, ppx, fy + 4, 14, 14, this.a(hm ? -15196630 : 0xFF171D2B), this.a(hm ? 0xFF35D9E8 : 0xFF35435B));
+      this.text(c, "−", ppx + 4, fy + 7, hm ? 0xFF35D9E8 : 0xFF9BA8C0);
       this.hots.add(new BazaScreen.Hot(ppx, fy + 4, 14, 14, () -> Ustawienia.profit(Ustawienia.profit() - 5)));
       int pvw = 30;
       boolean hpv = in(mx, my, ppx + 16, fy + 4, pvw, 14);
-      Draw.box(c, ppx + 16, fy + 4, pvw, 14, this.a(-16250354), this.a(this.profitPole.isFocused() ? -865972 : (hpv ? -12892839 : -14910899)));
+      Draw.box(c, ppx + 16, fy + 4, pvw, 14, this.a(0xFF0D111B), this.a(this.profitPole.isFocused() ? 0xFF9B7BFF : (hpv ? 0xFF536A8C : 0xFF176B82)));
       this.profitPole.setX(ppx + 19);
       this.profitPole.setY(fy + 7);
       this.profitPole.setWidth(pvw - 12);
@@ -1527,8 +1563,8 @@ public class BazaScreen extends Screen {
       }));
       int pplus = ppx + 16 + pvw + 2;
       boolean hp = in(mx, my, pplus, fy + 4, 14, 14);
-      Draw.box(c, pplus, fy + 4, 14, 14, this.a(hp ? -15196630 : -15986924), this.a(hp ? -13643391 : -14275269));
-      this.text(c, "+", pplus + 4, fy + 7, hp ? -13643391 : -7629657);
+      Draw.box(c, pplus, fy + 4, 14, 14, this.a(hp ? -15196630 : 0xFF171D2B), this.a(hp ? 0xFF35D9E8 : 0xFF35435B));
+      this.text(c, "+", pplus + 4, fy + 7, hp ? 0xFF35D9E8 : 0xFF9BA8C0);
       this.hots.add(new BazaScreen.Hot(pplus, fy + 4, 14, 14, () -> Ustawienia.profit(Ustawienia.profit() + 5)));
       this.profitX = pfx;
       this.profitW = pplus + 14 - pfx;
@@ -1543,7 +1579,7 @@ public class BazaScreen extends Screen {
                      : (this.otwarta != null ? "1-4 filtr · ← wróć · ↑↓ wybór" : this.grupy.size() + " przedm. · Enter ceny · X zamyka")
                )
          );
-      this.text(c, Draw.trim(tr, info, pfx - this.x - 18), this.x + 10, fy + 7, -10919566);
+      this.text(c, Draw.trim(tr, info, pfx - this.x - 18), this.x + 10, fy + 7, 0xFF65738D);
       boolean zakupowy = zakladka == 2;
       boolean uzbrojony = Util.getMeasuringTimeMs() < (zakupowy ? this.wyczyscZakupyDo : this.wyczyscDo);
       this.czysc = this.lerp(this.czysc, uzbrojony ? 1.0F : 0.0F, 14.0F);
@@ -1552,7 +1588,7 @@ public class BazaScreen extends Screen {
       int bx = this.x + this.pw - bw - 8;
       int byy = fy + 4;
       boolean h = in(mx, my, bx, byy, bw, 14);
-      int tlo = Draw.mix(h ? Draw.mix(-15986924, -1090725, 0.2F) : -15986924, -1090725, this.czysc);
+      int tlo = Draw.mix(h ? Draw.mix(0xFF171D2B, -1090725, 0.2F) : 0xFF171D2B, -1090725, this.czysc);
       Draw.box(c, bx, byy, bw, 14, this.a(tlo), this.a(!h && !uzbrojony ? -8769997 : -1090725));
       this.text(c, l, bx + (bw - tr.getWidth(l)) / 2, byy + 3, Draw.mix(-1090725, -16379124, this.czysc));
       this.hots.add(new BazaScreen.Hot(bx, byy, bw, 14, () -> {
@@ -1658,7 +1694,7 @@ public class BazaScreen extends Screen {
    }
 
    static int kolorRoznicy(String r) {
-      return r.startsWith("+") ? -1082517 : (r.startsWith("−") ? -10755185 : -7629657);
+      return r.startsWith("+") ? -1082517 : (r.startsWith("−") ? -10755185 : 0xFF9BA8C0);
    }
 
    static String temu(long t) {
