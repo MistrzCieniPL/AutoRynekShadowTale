@@ -22,10 +22,11 @@ public final class Sprzedaze {
       public double kwota;
    }
 
-   private static final Pattern KWOTA = Pattern.compile("(?:\\$\\s*|^\\+\\s*)(\\d[\\d ,.]*)\\s*(mld|mln|tys|k|m|b)?", Pattern.CASE_INSENSITIVE);
+   private static final Pattern KWOTA = Pattern.compile("(?:^\\s*\\+\\s*\\$?\\s*|\\$\\s*)(\\d[\\d ,.]*)\\s*(mld|mln|tys|k|m|b)?", Pattern.CASE_INSENSITIVE);
    private static List<Sprzedaz> lista;
    private static String ostatni = "";
    private static long ostatniCzas;
+   private static double ostatniaKwota = Double.NaN;
 
    private static Path folder() {
       return FabricLoader.getInstance().getGameDir().resolve("rynekklikacz");
@@ -51,18 +52,23 @@ public final class Sprzedaze {
       // czat z dwukropkiem to zwykle wiadomość gracza, więc go pomijamy
       if (!title && s.contains(":")) return;
       boolean sprzedazTekst = male.contains("sprzeda") || male.contains("kupił od ciebie");
-      boolean titleKwota = title && s.matches("\\+\\s*\\d[\\d ,.]*\\s*(?i:mld|mln|tys|k|m|b)?");
+      boolean titleKwota = title && s.matches("(?i)\\s*\\+\\s*\\$?\\s*\\d[\\d ,.]*\\s*(mld|mln|tys|k|m|b)?\\s*");
       if (!sprzedazTekst && !titleKwota) return;
       Matcher m = KWOTA.matcher(s);
       if (!m.find()) return;
       long teraz = System.currentTimeMillis();
-      if (s.equals(ostatni) && teraz - ostatniCzas < 2000) return;
+      double kwota = Saldo.kwota(m.group(1), m.group(2));
+      if (kwota <= 0) return;
+      // Title i subtitle często powtarzają tę samą kwotę.
+      if ((s.equals(ostatni) || Math.abs(kwota - ostatniaKwota) < 0.01)
+            && teraz - ostatniCzas < 2500L) return;
       ostatni = s;
       ostatniCzas = teraz;
+      ostatniaKwota = kwota;
       Sprzedaz x = new Sprzedaz();
       x.czas = teraz;
       x.opis = s;
-      x.kwota = Saldo.kwota(m.group(1), m.group(2));
+      x.kwota = kwota;
       wszystkie().add(0, x);
       Limit.sprzedano(x.kwota);
       try {
