@@ -22,7 +22,7 @@ public final class Sprzedaze {
       public double kwota;
    }
 
-   private static final Pattern KWOTA = Pattern.compile("\\$\\s*(\\d[\\d ,.]*)\\s*(mld|mln|tys|k|m|b)?", Pattern.CASE_INSENSITIVE);
+   private static final Pattern KWOTA = Pattern.compile("(?:\\$\\s*|^\\+\\s*)(\\d[\\d ,.]*)\\s*(mld|mln|tys|k|m|b)?", Pattern.CASE_INSENSITIVE);
    private static List<Sprzedaz> lista;
    private static String ostatni = "";
    private static long ostatniCzas;
@@ -50,7 +50,9 @@ public final class Sprzedaze {
       else if (male.contains("$")) log("CZAT " + s);
       // czat z dwukropkiem to zwykle wiadomość gracza, więc go pomijamy
       if (!title && s.contains(":")) return;
-      if (!male.contains("sprzeda") && !male.contains("kupił od ciebie")) return;
+      boolean sprzedazTekst = male.contains("sprzeda") || male.contains("kupił od ciebie");
+      boolean titleKwota = title && s.matches("\\+\\s*\\d[\\d ,.]*\\s*(?i:mld|mln|tys|k|m|b)?");
+      if (!sprzedazTekst && !titleKwota) return;
       Matcher m = KWOTA.matcher(s);
       if (!m.find()) return;
       long teraz = System.currentTimeMillis();
