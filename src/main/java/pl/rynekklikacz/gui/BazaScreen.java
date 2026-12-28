@@ -605,7 +605,7 @@ public class BazaScreen extends Screen {
 
                String btw = chce && hb ? "✕ Usuń" : bt;
                this.text(c, btw, bx + (bw - tr.getWidth(btw)) / 2, ry + 8, chce ? -16379124 : (hb ? -13643391 : -7629657));
-               this.hots.add(new BazaScreen.Hot(bx, Math.max(top, ry + 4), bw, Math.min(16, Math.max(0, this.bb - ry - 4)), () -> Snajper.przelacz(g.klucz)));
+               this.hots.add(new BazaScreen.Hot(bx, Math.max(top, ry + 4), bw, Math.min(16, Math.max(0, this.bb - ry - 4)), () -> Snajper.przelacz(gx.klucz)));
                String prog = an.jestLow() ? "kupuj ≤ " + cenaD(an.progLow) : "brak ceny";
                String rynek = an.rynkowa > 0.0 ? "rynek " + cenaD(an.rynkowa) : "";
                int pw1 = Math.max(tr.getWidth(prog), tr.getWidth(rynek));
