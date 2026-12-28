@@ -30,6 +30,9 @@ public final class Analiza {
       List<Double> wsz = new ArrayList<>();
 
       for (Wpis w : oferty) {
+         if (mojaOferta(w)) {
+            continue;
+         }
          double c = w.zaSztukeD();
          if (!(c <= 0.0)) {
             wsz.add(c);
@@ -50,7 +53,7 @@ public final class Analiza {
          this.najtansza = p[0];
          this.rynkowa = podloga(p);
          this.naReke = this.rynkowa * 0.97;
-         this.profit = profitProc / 100.0 * (1.0 + 0.1 * Math.log10(Math.max(this.rynkowa, 1000.0) / 1000.0));
+         this.profit = profitProc / 100.0;
          double low = this.naReke / (1.0 + this.profit);
          this.progLow = this.rynkowa < 100.0 ? Math.floor(low * 100.0) / 100.0 : Math.floor(low);
          this.progOver = this.rynkowa * 1.1;
@@ -72,6 +75,15 @@ public final class Analiza {
          this.sredniaMid = this.ile[1] == 0 ? this.rynkowa : sumaMid / this.ile[1];
          this.najlepszyZysk = zysk;
       }
+   }
+
+   private static boolean mojaOferta(Wpis w) {
+      net.minecraft.client.MinecraftClient mc = net.minecraft.client.MinecraftClient.getInstance();
+      if (mc.player == null) {
+         return false;
+      }
+      String ja = "Wystawił " + mc.player.getName().getString();
+      return w.lore.stream().anyMatch(l -> l.trim().endsWith(ja));
    }
 
    public static double podloga(double[] p) {
