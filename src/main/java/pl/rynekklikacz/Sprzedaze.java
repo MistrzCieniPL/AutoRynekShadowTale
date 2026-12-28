@@ -20,13 +20,18 @@ public final class Sprzedaze {
       public long czas;
       public String opis;
       public double kwota;
+      public double cenaZakupu;
+      public double zysk;
+      public String przedmiot = "";
    }
 
-   private static final Pattern KWOTA = Pattern.compile("(?:^\\s*\\+\\s*\\$?\\s*|\\$\\s*)(\\d[\\d ,.]*)\\s*(mld|mln|tys|k|m|b)?", Pattern.CASE_INSENSITIVE);
+   private static final Pattern TITLE_PLUS = Pattern.compile("^\\s*\\+\\s*\\$?\\s*([0-9][0-9\\s,._]*)\\s*(mld|mln|tys|k|m|b)?\\s*$", Pattern.CASE_INSENSITIVE);
+   private static final Pattern MONEY = Pattern.compile("(?:\\$\\s*([0-9][0-9\\s,._]*)\\s*(mld|mln|tys|k|m|b)?|([0-9][0-9\\s,._]*)\\s*\\$)", Pattern.CASE_INSENSITIVE);
+   private static final Pattern AFTER_FOR = Pattern.compile("(?:za|for)\\s*\\$?\\s*([0-9][0-9\\s,._]*)\\s*(mld|mln|tys|k|m|b)?", Pattern.CASE_INSENSITIVE);
    private static List<Sprzedaz> lista;
    private static String ostatni = "";
    private static long ostatniCzas;
-   private static double ostatniaKwota = Double.NaN;
+   private static long ostatniaKwota = Long.MIN_VALUE;
 
    private static Path folder() {
       return FabricLoader.getInstance().getGameDir().resolve("rynekklikacz");
@@ -45,37 +50,92 @@ public final class Sprzedaze {
    }
 
    public static void komunikat(Text t, boolean title) {
-      String s = Formatting.strip(t.getString()).trim();
-      String male = s.toLowerCase(Locale.ROOT);
-      if (title) log("TITLE " + s);
-      else if (male.contains("$")) log("CZAT " + s);
-      // czat z dwukropkiem to zwykle wiadomość gracza, więc go pomijamy
-      if (!title && s.contains(":")) return;
-      boolean sprzedazTekst = male.contains("sprzeda") || male.contains("kupił od ciebie");
-      boolean titleKwota = title && s.matches("(?i)\\s*\\+\\s*\\$?\\s*\\d[\\d ,.]*\\s*(mld|mln|tys|k|m|b)?\\s*");
-      if (!sprzedazTekst && !titleKwota) return;
-      Matcher m = KWOTA.matcher(s);
-      if (!m.find()) return;
+      String s = Formatting.strip(t.getString()).replace('\u00a0', ' ').trim();
+      if (s.isEmpty()) return;
+      String lower = s.toLowerCase(Locale.ROOT);
+      log((title ? "TITLE " : "MSG ") + s);
+      boolean tekstSprzedazy = lower.contains("sprzeda") || lower.contains("sprzedano") || lower.contains("kupił od ciebie")
+         || lower.contains("bought your") || lower.contains("sold your") || lower.contains("został kupiony");
+      if (!title && s.contains(":") && !tekstSprzedazy) return; // pomiń zwykły czat graczy, ale nie komunikaty rynku
+
+      double kwota = -1;
+      Matcher m = TITLE_PLUS.matcher(s);
+      if (title && m.find()) {
+         kwota = Saldo.kwota(m.group(1).replace("_", ""), m.group(2));
+      } else if (tekstSprzedazy) {
+         Matcher after = AFTER_FOR.matcher(s);
+         if (after.find()) {
+            kwota = Saldo.kwota(after.group(1).replace("_", ""), after.group(2));
+         } else {
+            Matcher money = MONEY.matcher(s);
+            if (money.find()) {
+               String number = money.group(1) != null ? money.group(1) : money.group(3);
+               String suffix = money.group(1) != null ? money.group(2) : null;
+               kwota = Saldo.kwota(number.replace("_", ""), suffix);
+            }
+         }
+      }
+      if (!(kwota >= 0)) return;
+
       long teraz = System.currentTimeMillis();
-      double kwota = Saldo.kwota(m.group(1), m.group(2));
-      if (kwota <= 0) return;
-      // Title i subtitle często powtarzają tę samą kwotę.
-      if ((s.equals(ostatni) || Math.abs(kwota - ostatniaKwota) < 0.01)
-            && teraz - ostatniCzas < 2500L) return;
-      ostatni = s;
+      String klucz = lower.replaceAll("\\s+", " ") + "|" + Math.round(kwota);
+      long kwotaArr = Math.round(kwota);
+      if ((klucz.equals(ostatni) || kwotaArr == ostatniaKwota) && teraz - ostatniCzas < 2000L) return;
+      ostatni = klucz;
+      ostatniaKwota = kwotaArr;
       ostatniCzas = teraz;
-      ostatniaKwota = kwota;
+
       Sprzedaz x = new Sprzedaz();
       x.czas = teraz;
       x.opis = s;
       x.kwota = kwota;
+      polaczZZakupem(x);
       wszystkie().add(0, x);
-      Limit.sprzedano(x.kwota);
+      Limit.sprzedano(kwota);
       try {
          Files.createDirectories(folder());
          Files.writeString(folder().resolve("sprzedaze.json"), new Gson().toJson(lista));
       } catch (Exception e) {
       }
+   }
+
+   private static void polaczZZakupem(Sprzedaz s) {
+      Zakupy.Zakup kandydat = null;
+      for (Zakupy.Zakup z : Zakupy.wszystkie()) {
+         if (z.wystawiono && !z.sprzedano && z.czasWystawienia <= s.czas
+               && (kandydat == null || z.czasWystawienia < kandydat.czasWystawienia)) {
+            kandydat = z;
+         }
+      }
+      if (kandydat == null) return;
+
+      // Jedno /wystaw może łączyć kilka kupionych stacków. Rozliczamy całą grupę.
+      long czasWystawienia = kandydat.czasWystawienia;
+      List<Zakupy.Zakup> grupa = new ArrayList<>();
+      double koszt = 0;
+      StringBuilder nazwy = new StringBuilder();
+      for (Zakupy.Zakup z : Zakupy.wszystkie()) {
+         if (z.wystawiono && !z.sprzedano && z.czasWystawienia == czasWystawienia) {
+            grupa.add(z);
+            koszt += z.cena;
+            if (nazwy.length() > 0) nazwy.append(", ");
+            nazwy.append(z.nazwa);
+         }
+      }
+      if (grupa.isEmpty()) return;
+      s.cenaZakupu = koszt;
+      s.przedmiot = nazwy.toString();
+      s.zysk = s.kwota - koszt;
+      for (Zakupy.Zakup z : grupa) {
+         // Przy połączonych zakupach dzielimy cenę sprzedaży proporcjonalnie do kosztu.
+         double udzial = koszt > 0 ? z.cena / koszt : 1.0 / grupa.size();
+         z.sprzedano = true;
+         z.cenaSprzedazy = s.kwota * udzial;
+         z.czasSprzedazy = s.czas;
+         z.zyskRzeczywisty = z.cenaSprzedazy - z.cena;
+         z.wystawiono = false;
+      }
+      Zakupy.zmieniono();
    }
 
    private static void log(String s) {
