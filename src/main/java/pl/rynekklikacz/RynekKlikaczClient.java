@@ -64,8 +64,6 @@ public class RynekKlikaczClient implements ClientModInitializer {
                   ButtonWidget skanuj = ButtonWidget.builder(Text.literal("Skanuj"), b -> Skanowanie.start())
                      .dimensions(x + 108, y, 50, 20)
                      .build();
-                  Screens.getButtons(screen).add(ButtonWidget.builder(Text.literal("Panel"), b -> client.setScreen(new pl.rynekklikacz.gui.PanelScreen()))
-                     .dimensions(x - 54, y, 50, 20).build());
                   Screens.getButtons(screen).add(start);
                   Screens.getButtons(screen).add(stop);
                   Screens.getButtons(screen).add(skanuj);
@@ -107,6 +105,7 @@ public class RynekKlikaczClient implements ClientModInitializer {
       ClientReceiveMessageEvents.GAME.register((Game)(message, overlay) -> {
          Snajper.czat(message);
          Sprzedaze.komunikat(message, false);
+         Limit.czat(message);
       });
       ClientPlayConnectionEvents.DISCONNECT.register((Disconnect)(handler, client) -> {
          Klikacz.stop();
