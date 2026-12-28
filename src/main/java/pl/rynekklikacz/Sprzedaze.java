@@ -62,6 +62,7 @@ public final class Sprzedaze {
       x.opis = s;
       x.kwota = Saldo.kwota(m.group(1), m.group(2));
       wszystkie().add(0, x);
+      Limit.sprzedano(x.kwota);
       try {
          Files.createDirectories(folder());
          Files.writeString(folder().resolve("sprzedaze.json"), new Gson().toJson(lista));
