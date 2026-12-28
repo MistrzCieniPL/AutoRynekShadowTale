@@ -48,7 +48,7 @@ public class ZakupToast implements Toast {
    }
 
    public void draw(DrawContext c, TextRenderer tr, long startTime) {
-      Draw.box(c, 0, 0, 220, 42, -15657959, Draw.mix(-14275269, this.kolor, 0.45F));
+      Draw.box(c, 0, 0, 220, 42, 0xFF111522, Draw.mix(0xFF35435B, this.kolor, 0.45F));
       c.fillGradient(1, 1, 219, 21, Draw.alpha(this.kolor, 34), Draw.alpha(this.kolor, 0));
       c.fill(1, 4, 3, 38, this.kolor);
       float t = (float)(this.czas % 1600L) / 1600.0F;
@@ -62,14 +62,14 @@ public class ZakupToast implements Toast {
          }
       }
 
-      Draw.box(c, 8, 9, 24, 24, -15986924, Draw.mix(-14275269, this.kolor, 0.6F));
+      Draw.box(c, 8, 9, 24, 24, 0xFF171D2B, Draw.mix(0xFF35435B, this.kolor, 0.6F));
       c.getMatrices().push();
       c.getMatrices().translate(12.0F, 13.0F, 0.0F);
       c.drawItem(this.ikona, 0, 0);
       c.drawStackOverlay(tr, this.ikona, 0, 0);
       c.getMatrices().pop();
       c.drawText(tr, Text.literal(this.tytul).formatted(Formatting.BOLD), 38, 6, this.kolor, false);
-      c.drawText(tr, Draw.trim(tr, this.linia1, 176), 38, 17, -1512205, false);
+      c.drawText(tr, Draw.trim(tr, this.linia1, 176), 38, 17, 0xFFF2F5FF, false);
       c.drawText(tr, Draw.trim(tr, this.linia2, 176), 38, 28, this.kolor2, false);
    }
 }
