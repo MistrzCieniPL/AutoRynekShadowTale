@@ -25,7 +25,7 @@ public final class Draw {
    }
 
    public static void toggle(DrawContext c, int x, int y, boolean on, boolean hover) {
-      int track = on ? (hover ? lighten(-13643391) : -13643391) : (hover ? -12892839 : -13288632);
+      int track = on ? (hover ? lighten(0xFF35D9E8) : 0xFF35D9E8) : (hover ? 0xFF536A8C : -13288632);
       rect(c, x, y, 20, 10, track);
       int kx = on ? x + 11 : x + 2;
       rect(c, kx, y + 2, 7, 6, on ? -1 : -4866869);
@@ -35,7 +35,7 @@ public final class Draw {
       if (filled) {
          box(c, x, y, w, h, hover ? lighten(color) : color, hover ? lighten(color) : color);
       } else {
-         box(c, x, y, w, h, hover ? mix(-15986924, color, 0.18F) : -15986924, hover ? color : mix(-14275269, color, 0.45F));
+         box(c, x, y, w, h, hover ? mix(0xFF171D2B, color, 0.18F) : 0xFF171D2B, hover ? color : mix(0xFF35435B, color, 0.45F));
       }
 
       int tw = tr.getWidth(label);
