@@ -42,11 +42,13 @@ public class PaczkiMixin {
    private void rynekklikacz$onTitle(TitleS2CPacket packet, CallbackInfo ci) {
       pl.rynekklikacz.Sprzedaze.komunikat(packet.text(), true);
       pl.rynekklikacz.Snajper.czat(packet.text());
+      pl.rynekklikacz.Limit.czat(packet.text());
    }
 
    @Inject(method = "onSubtitle", at = @At("RETURN"))
    private void rynekklikacz$onSubtitle(SubtitleS2CPacket packet, CallbackInfo ci) {
       pl.rynekklikacz.Sprzedaze.komunikat(packet.text(), true);
       pl.rynekklikacz.Snajper.czat(packet.text());
+      pl.rynekklikacz.Limit.czat(packet.text());
    }
 }
