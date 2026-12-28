@@ -90,6 +90,7 @@ public final class Zakupy {
       public long czasWystawienia;
       public boolean naPasku;
       public boolean auto;
+      public int[] przedtem;
       public String item = "";
       private transient ItemStack stack;
 
