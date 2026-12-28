@@ -43,7 +43,7 @@ public final class Wystawiacz {
       List<Zakupy.Zakup> l = new ArrayList<>();
 
       for (Zakupy.Zakup z : Zakupy.wszystkie()) {
-         if (!z.wystawiono && teraz - z.czas < 604800000L) {
+         if (!z.wystawiono && !z.sprzedano && teraz - z.czas < 604800000L) {
             l.add(z);
          }
       }
