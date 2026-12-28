@@ -88,6 +88,10 @@ public final class Zakupy {
       public long cenaWystawienia;
       public int iloscWystawienia;
       public long czasWystawienia;
+      public long czasSprzedazy;
+      public double cenaSprzedazy;
+      public double zyskRzeczywisty;
+      public boolean sprzedano;
       public boolean naPasku;
       public boolean auto;
       public int[] przedtem;
