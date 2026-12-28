@@ -604,7 +604,7 @@ public class BazaScreen extends Screen {
 
                String btw = chce && hb ? "✕ Usuń" : bt;
                this.text(c, btw, bx + (bw - tr.getWidth(btw)) / 2, ry + 8, chce ? -16379124 : (hb ? -13643391 : -7629657));
-               this.hots.add(new BazaScreen.Hot(bx, Math.max(top, ry + 4), bw, Math.min(16, Math.max(0, this.bb - ry - 4)), () -> Snajper.przelacz(gx.klucz)));
+               this.hots.add(new BazaScreen.Hot(bx, Math.max(top, ry + 4), bw, Math.min(16, Math.max(0, this.bb - ry - 4)), () -> Snajper.przelacz(g.klucz)));
                String prog = an.jestLow() ? "kupuj ≤ " + cenaD(an.progLow) : "brak ceny";
                String rynek = an.rynkowa > 0.0 ? "rynek " + cenaD(an.rynkowa) : "";
                int pw1 = Math.max(tr.getWidth(prog), tr.getWidth(rynek));
@@ -961,8 +961,7 @@ public class BazaScreen extends Screen {
       this.przelacznik(c, mx, my, ox + (kw + 6) * 2, py2, kw, "Powrót na rynek", Ustawienia.autoPowrot(), () -> Ustawienia.autoPowrot(!Ustawienia.autoPowrot()));
       py2 += 20;
       int wyst = pl.rynekklikacz.Limit.wystawione();
-      this.przelacznik(c, mx, my, ox, py2, kw, "Ranga: " + (pl.rynekklikacz.Limit.wybrana() == 0 ? "auto (" + pl.rynekklikacz.Limit.nazwaRangi() + ")" : pl.rynekklikacz.Limit.nazwaRangi()),
-         false, () -> pl.rynekklikacz.Limit.nastepnaRanga());
+      this.przelacznik(c, mx, my, ox, py2, kw, "Ranga auto: " + pl.rynekklikacz.Limit.nazwaRangi(), false, () -> {});
       this.przelacznik(c, mx, my, ox + kw + 6, py2, kw, "Wystawione: " + wyst + "/" + pl.rynekklikacz.Limit.max(), pl.rynekklikacz.Limit.pelny(), () -> {});
       this.przelacznik(c, mx, my, ox + (kw + 6) * 2, py2, kw, "Zwolnij miejsce (−1)", false, () -> pl.rynekklikacz.Limit.zwolnij());
       int cenaX = ox + ow - 188;
