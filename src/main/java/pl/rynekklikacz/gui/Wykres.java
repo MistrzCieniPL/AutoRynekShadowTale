@@ -43,7 +43,7 @@ final class Wykres {
    private static final SimpleDateFormat GODZ = new SimpleDateFormat("HH:mm");
    private static final SimpleDateFormat DZIEN = new SimpleDateFormat("dd.MM");
    private static final SimpleDateFormat PELNA = new SimpleDateFormat("dd.MM HH:mm:ss");
-   private static final int[] POZIOMY = new int[]{-10755185, -865972, -1090725};
+   private static final int[] POZIOMY = new int[]{-10755185, 0xFF9B7BFF, -1090725};
    private final BazaScreen ekran;
    final String nazwa;
    Analiza an;
@@ -219,7 +219,7 @@ final class Wykres {
       this.py = y + 6;
       this.pw = w - 54;
       this.ph = h - 20;
-      Draw.box(c, x, y, w, h, this.ekran.a(-16250354), this.ekran.a(-14275269));
+      Draw.box(c, x, y, w, h, this.ekran.a(0xFF0D111B), this.ekran.a(0xFF35435B));
       List<Historia.Punkt> widoczne = new ArrayList<>();
 
       for (Historia.Punkt p : this.punkty) {
@@ -275,7 +275,7 @@ final class Wykres {
          int ly = this.ekranY(this.cNaY(v));
          c.fill(this.px, ly, this.px + this.pw, ly + 1, this.ekran.a(318767103));
          String l = BazaScreen.krotkoD(v);
-         this.ekran.text(c, l, this.px - 4 - tr.getWidth(l), ly - 4, -10919566);
+         this.ekran.text(c, l, this.px - 4 - tr.getWidth(l), ly - 4, 0xFF65738D);
       }
 
       double span = this.doo - this.od;
@@ -303,7 +303,7 @@ final class Wykres {
 
             int lw = tr.getWidth(l);
             if (lx - lw / 2 > this.px - 10 && lx + lw / 2 < this.px + this.pw + 10) {
-               this.ekran.text(c, l, lx - lw / 2, this.py + this.ph + 4, -10919566);
+               this.ekran.text(c, l, lx - lw / 2, this.py + this.ph + 4, 0xFF65738D);
             }
          }
       }
@@ -363,7 +363,7 @@ final class Wykres {
                }
 
                if (bx <= granica) {
-                  c.fill(bx - 1, this.ekranY(byv) - 1, bx + 1, this.ekranY(byv) + 1, this.ekran.a(-865972));
+                  c.fill(bx - 1, this.ekranY(byv) - 1, bx + 1, this.ekranY(byv) + 1, this.ekran.a(0xFF9B7BFF));
                }
             }
 
@@ -412,19 +412,19 @@ final class Wykres {
             int qx = (int)Math.round(this.tNaX(najblizszy.t()));
             int qy = najblizszy.cena() > this.yMax ? this.py + 2 : this.ekranY(this.cNaY(najblizszy.cena()));
             int kol = POZIOMY[this.an.poziom(najblizszy.cena())];
-            Draw.rect(c, qx - 3, qy - 3, 7, 7, this.ekran.a(-1512205));
+            Draw.rect(c, qx - 3, qy - 3, 7, 7, this.ekran.a(0xFFF2F5FF));
             c.fill(qx - 2, qy - 2, qx + 3, qy + 3, this.ekran.a(kol));
             linie.add(BazaScreen.cenaD(najblizszy.cena()) + (najblizszy.ilosc() > 1 ? " / szt." : ""));
             kolory.add(kol);
             if (najblizszy.ilosc() > 1) {
                linie.add(najblizszy.ilosc() + " szt. za " + BazaScreen.cenaD(najblizszy.cena() * najblizszy.ilosc()));
-               kolory.add(-7629657);
+               kolory.add(0xFF9BA8C0);
             }
 
             linie.add(Analiza.NAZWY[this.an.poziom(najblizszy.cena())] + " price");
             kolory.add(kol);
             linie.add(PELNA.format(new Date(najblizszy.t())));
-            kolory.add(-10919566);
+            kolory.add(0xFF65738D);
          } else {
             double tx = this.xNaT(mx);
             int ixx = (int)Math.max(0.0, Math.min((double)(kubly - 1), (tx - this.od) / span * kubly));
@@ -432,10 +432,10 @@ final class Wykres {
             long k1 = (long)(this.od + span * (ixx + 1) / kubly);
             SimpleDateFormat ff = span > 1.728E8 ? PELNA : (span > 7200000.0 ? GODZ : new SimpleDateFormat("HH:mm:ss"));
             linie.add(ff.format(new Date(k0)) + " – " + ff.format(new Date(k1)));
-            kolory.add(-7629657);
+            kolory.add(0xFF9BA8C0);
             if (ileWKuble[ixx] > 0) {
                linie.add("Cena rynku: " + BazaScreen.cenaD(rynek[ixx]));
-               kolory.add(-865972);
+               kolory.add(0xFF9B7BFF);
                linie.add(
                   ileWKuble[ixx]
                      + (
@@ -449,15 +449,15 @@ final class Wykres {
                      )
                      + " na rynku"
                );
-               kolory.add(-10919566);
+               kolory.add(0xFF65738D);
             } else {
                linie.add("brak ofert");
-               kolory.add(-10919566);
+               kolory.add(0xFF65738D);
             }
 
             double cy = this.yMax - (double)(my - this.py) / this.ph * (this.yMax - this.yMin);
             linie.add("kursor: " + BazaScreen.cenaD(cy));
-            kolory.add(-10919566);
+            kolory.add(0xFF65738D);
          }
 
          this.dymek(c, tr, mx, my, linie, kolory, x + w);
@@ -465,7 +465,7 @@ final class Wykres {
 
       if (widoczne.isEmpty()) {
          String s = this.punkty.isEmpty() ? "Brak historii tego przedmiotu" : "Brak ofert w tym zakresie";
-         this.ekran.text(c, s, this.px + (this.pw - tr.getWidth(s)) / 2, this.py + this.ph / 2 - 4, -10919566);
+         this.ekran.text(c, s, this.px + (this.pw - tr.getWidth(s)) / 2, this.py + this.ph / 2 - 4, 0xFF65738D);
       }
    }
 
@@ -505,8 +505,8 @@ final class Wykres {
          double yn = y0 + (y1 - y0) * Math.min(1.0, (double)(xx + 1 - x0) / Math.max(1, x1 - x0));
          int a = this.ekranY(Math.min(yy, yn));
          int b = this.ekranY(Math.max(yy, yn));
-         c.fillGradient(xx, b + 1, xx + 1, dol, this.ekran.a(Draw.alpha(-865972, 56)), this.ekran.a(Draw.alpha(-865972, 2)));
-         c.fill(xx, a - 1, xx + 1, b + 1, this.ekran.a(-865972));
+         c.fillGradient(xx, b + 1, xx + 1, dol, this.ekran.a(Draw.alpha(0xFF9B7BFF, 56)), this.ekran.a(Draw.alpha(0xFF9B7BFF, 2)));
+         c.fill(xx, a - 1, xx + 1, b + 1, this.ekran.a(0xFF9B7BFF));
       }
    }
 
@@ -514,7 +514,7 @@ final class Wykres {
       for (int xx = x0; xx < x1 && xx <= granica; xx += 4) {
          double t = (double)(xx - x0) / Math.max(1, x1 - x0);
          int yy = this.ekranY(y0 + (y1 - y0) * t);
-         c.fill(xx, yy, xx + 2, yy + 1, this.ekran.a(Draw.alpha(-865972, 112)));
+         c.fill(xx, yy, xx + 2, yy + 1, this.ekran.a(Draw.alpha(0xFF9B7BFF, 112)));
       }
    }
 
@@ -535,7 +535,7 @@ final class Wykres {
       int by = Math.max(this.py, Math.min(my - h / 2, this.py + this.ph - h));
       c.getMatrices().push();
       c.getMatrices().translate(0.0F, 0.0F, 400.0F);
-      Draw.box(c, bx, by, w, h, this.ekran.a(-267316199), this.ekran.a(-12892839));
+      Draw.box(c, bx, by, w, h, this.ekran.a(-267316199), this.ekran.a(0xFF536A8C));
 
       for (int i = 0; i < linie.size(); i++) {
          this.ekran.text(c, linie.get(i), bx + 5, by + 4 + i * 10, kolory.get(i));
