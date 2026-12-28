@@ -1,28 +1,28 @@
 package pl.rynekklikacz.gui;
 
+/** Ciemny motyw ShadowTale: grafit, cyjan i chłodny fiolet. */
 public final class Theme {
-   public static final int PANEL = -233827559;
-   public static final int PANEL_SOLID = -15657959;
-   public static final int HEAD_TOP = -14933455;
-   public static final int HEAD_BOTTOM = -15591904;
-   public static final int SUB = -15986924;
-   public static final int FIELD = -16250354;
-   public static final int ROW_HOVER = -15196630;
-   public static final int ROW_SELECTED = -15063754;
-   public static final int OUTLINE = -14275269;
-   public static final int OUTLINE_HOVER = -12892839;
-   public static final int ACCENT = -13643391;
-   public static final int ACCENT_DARK = -14910899;
-   public static final int GOLD = -865972;
-   public static final int RED = -1090725;
-   public static final int RED_DARK = -8769997;
-   public static final int ORANGE = -878004;
-   public static final int TEXT = -1512205;
-   public static final int TEXT_DIM = -7629657;
-   public static final int TEXT_FAINT = -10919566;
-   public static final int OFF = -13288632;
-   public static final int INK = -16379124;
+   public static final int PANEL = 0xE8171B2A;
+   public static final int PANEL_SOLID = 0xFF111522;
+   public static final int HEAD_TOP = 0xFF20283A;
+   public static final int HEAD_BOTTOM = 0xFF151B2A;
+   public static final int SUB = 0xFF171D2B;
+   public static final int FIELD = 0xFF0D111B;
+   public static final int ROW_HOVER = 0xFF202B40;
+   public static final int ROW_SELECTED = 0xFF26334A;
+   public static final int OUTLINE = 0xFF35435B;
+   public static final int OUTLINE_HOVER = 0xFF536A8C;
+   public static final int ACCENT = 0xFF35D9E8;
+   public static final int ACCENT_DARK = 0xFF176B82;
+   public static final int GOLD = 0xFF9B7BFF;
+   public static final int RED = 0xFFFF647C;
+   public static final int RED_DARK = 0xFF8C344B;
+   public static final int ORANGE = 0xFFFFA45C;
+   public static final int TEXT = 0xFFF2F5FF;
+   public static final int TEXT_DIM = 0xFF9BA8C0;
+   public static final int TEXT_FAINT = 0xFF65738D;
+   public static final int OFF = 0xFF3B465B;
+   public static final int INK = 0xFF0A0E17;
 
-   private Theme() {
-   }
+   private Theme() {}
 }
