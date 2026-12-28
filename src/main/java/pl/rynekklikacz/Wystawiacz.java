@@ -303,8 +303,14 @@ public final class Wystawiacz {
                      cel = (long)Math.floor(rynek * ilosc) - 1L;
                   }
 
-                  boolean podniesiona = cel < bezStraty;
-                  long cena = Math.max(cel, bezStraty);
+                  // Nie wystawiaj powyżej rynku tylko po to, aby wymusić zadany zysk.
+                  // Jeśli rynek nie pozwala osiągnąć ustawionego profitu, poczekaj na lepszą cenę.
+                  if (rynek > 0.0 && cel < bezStraty) {
+                     status = "Czekam: rynek za tani na profit " + Ustawienia.profit() + "%";
+                     return;
+                  }
+                  boolean podniesiona = false;
+                  long cena = rynek > 0.0 ? cel : bezStraty;
                   ClientPlayNetworkHandler net = mc.getNetworkHandler();
                   if (net != null) {
                      int sl = mc.player.getInventory().selectedSlot;
