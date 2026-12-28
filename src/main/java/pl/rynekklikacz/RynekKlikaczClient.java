@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.EndTic
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents.Game;
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents.Chat;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.Disconnect;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -103,6 +104,11 @@ public class RynekKlikaczClient implements ClientModInitializer {
             }
          );
       ClientReceiveMessageEvents.GAME.register((Game)(message, overlay) -> {
+         Snajper.czat(message);
+         Sprzedaze.komunikat(message, false);
+         Limit.czat(message);
+      });
+      ClientReceiveMessageEvents.CHAT.register((Chat)(message, signedMessage, sender, params, timestamp) -> {
          Snajper.czat(message);
          Sprzedaze.komunikat(message, false);
          Limit.czat(message);
